@@ -47,6 +47,22 @@ SIGNALS = get_signal_descriptions()
 
 
 @dataclass
+class ListeningPort:
+    """Information about a listening port."""
+    port: int  # Port number (0 for Unix sockets)
+    protocol: str  # 'tcp', 'tcp6', 'udp', 'udp6', 'unix'
+    address: str  # Bind address or socket path
+    
+    def __str__(self) -> str:
+        if self.protocol == 'unix':
+            return f"unix:{self.address}"
+        elif self.protocol in ('tcp6', 'udp6'):
+            return f"{self.protocol[:-1]}6:{self.port}"
+        else:
+            return f"{self.protocol}:{self.port}"
+
+
+@dataclass
 class ProcessInfo:
     """Information about a single process."""
     pid: int
@@ -62,6 +78,7 @@ class ProcessInfo:
     cmdline: str
     num_threads: int
     nice: int
+    listening_ports: List[ListeningPort] = field(default_factory=list)
     children: List['ProcessInfo'] = field(default_factory=list)
     expanded: bool = True
     depth: int = 0
@@ -91,9 +108,51 @@ class ProcessInfo:
         """Return human-readable VMS memory."""
         return format_bytes(self.memory_vms)
     
+    @property
+    def listening_ports_str(self) -> str:
+        """Return compact string of listening ports."""
+        if not self.listening_ports:
+            return ""
+        # Group by protocol for compact display
+        ports_by_proto: Dict[str, List[str]] = {}
+        for lp in self.listening_ports:
+            proto = lp.protocol
+            if proto in ('tcp', 'tcp6'):
+                key = 'tcp'
+            elif proto in ('udp', 'udp6'):
+                key = 'udp'
+            else:
+                key = 'unix'
+            
+            if key not in ports_by_proto:
+                ports_by_proto[key] = []
+            
+            if key == 'unix':
+                # Just show socket name, not full path
+                name = lp.address.split('/')[-1] if '/' in lp.address else lp.address
+                if name and name not in ports_by_proto[key]:
+                    ports_by_proto[key].append(name[:12])
+            else:
+                port_str = str(lp.port)
+                if port_str not in ports_by_proto[key]:
+                    ports_by_proto[key].append(port_str)
+        
+        parts = []
+        for proto in ['tcp', 'udp', 'unix']:
+            if proto in ports_by_proto:
+                ports = ports_by_proto[proto]
+                if len(ports) > 3:
+                    parts.append(f"{proto}:{','.join(ports[:3])}+{len(ports)-3}")
+                else:
+                    parts.append(f"{proto}:{','.join(ports)}")
+        
+        return ' '.join(parts)
+    
     def matches_filter(self, pattern: str, use_regex: bool = False) -> bool:
         """Check if this process matches the filter pattern."""
-        searchable = f"{self.pid} {self.name} {self.username} {self.cmdline} {self.status}"
+        # Include listening ports in searchable string
+        ports_str = ' '.join(str(lp) for lp in self.listening_ports)
+        searchable = f"{self.pid} {self.name} {self.username} {self.cmdline} {self.status} {ports_str}"
         
         if use_regex:
             try:
@@ -208,6 +267,45 @@ class ProcessManager:
                 except psutil.AccessDenied:
                     nice = 0
                 
+                # Collect listening ports
+                listening_ports: List[ListeningPort] = []
+                try:
+                    for conn in proc.net_connections():
+                        # Check for LISTEN state or UDP (which doesn't have LISTEN state)
+                        is_listening = False
+                        if hasattr(conn, 'status'):
+                            is_listening = conn.status == 'LISTEN'
+                        
+                        # For UDP, consider bound sockets as "listening"
+                        if conn.type == 2:  # SOCK_DGRAM (UDP)
+                            if conn.laddr and conn.laddr.port:
+                                is_listening = True
+                        
+                        if is_listening and conn.laddr:
+                            # Determine protocol
+                            if conn.family == 1:  # AF_UNIX
+                                proto = 'unix'
+                                addr = conn.laddr if isinstance(conn.laddr, str) else str(conn.laddr)
+                                port = 0
+                            elif conn.family == 2:  # AF_INET
+                                proto = 'udp' if conn.type == 2 else 'tcp'
+                                addr = conn.laddr.ip
+                                port = conn.laddr.port
+                            elif conn.family == 10:  # AF_INET6
+                                proto = 'udp6' if conn.type == 2 else 'tcp6'
+                                addr = conn.laddr.ip
+                                port = conn.laddr.port
+                            else:
+                                continue
+                            
+                            listening_ports.append(ListeningPort(
+                                port=port,
+                                protocol=proto,
+                                address=addr,
+                            ))
+                except (psutil.AccessDenied, psutil.NoSuchProcess, AttributeError):
+                    pass
+                
                 return ProcessInfo(
                     pid=pid,
                     ppid=ppid,
@@ -222,6 +320,7 @@ class ProcessManager:
                     cmdline=cmdline,
                     num_threads=num_threads,
                     nice=nice,
+                    listening_ports=listening_ports,
                 )
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             return None
@@ -445,10 +544,39 @@ class ProcessManager:
                 pass
             
             try:
-                conns = proc.connections()
+                conns = proc.net_connections()
                 details[_("Connections")] = len(conns)
             except (psutil.AccessDenied, psutil.NoSuchProcess):
                 pass
+            
+            # Add listening ports details
+            if pinfo.listening_ports:
+                tcp_ports = []
+                udp_ports = []
+                unix_sockets = []
+                
+                for lp in pinfo.listening_ports:
+                    if lp.protocol in ('tcp', 'tcp6'):
+                        addr = f"{lp.address}:{lp.port}" if lp.address not in ('0.0.0.0', '::') else str(lp.port)
+                        if lp.protocol == 'tcp6':
+                            addr += ' (v6)'
+                        tcp_ports.append(addr)
+                    elif lp.protocol in ('udp', 'udp6'):
+                        addr = f"{lp.address}:{lp.port}" if lp.address not in ('0.0.0.0', '::') else str(lp.port)
+                        if lp.protocol == 'udp6':
+                            addr += ' (v6)'
+                        udp_ports.append(addr)
+                    elif lp.protocol == 'unix':
+                        unix_sockets.append(lp.address)
+                
+                if tcp_ports:
+                    details[_("TCP Ports")] = ', '.join(tcp_ports)
+                if udp_ports:
+                    details[_("UDP Ports")] = ', '.join(udp_ports)
+                if unix_sockets:
+                    # Show abbreviated socket paths
+                    abbrev = [s if len(s) <= 40 else '...' + s[-37:] for s in unix_sockets]
+                    details[_("Unix Sockets")] = ', '.join(abbrev)
             
             return details
         

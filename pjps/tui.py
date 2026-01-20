@@ -14,35 +14,37 @@ from .core import ProcessManager, ProcessInfo, SortColumn, get_signal_descriptio
 from .locale import _
 
 
-# Midnight Commander-inspired color palette
+# Midnight Commander-inspired color palette (improved contrast)
 PALETTE = [
     # Name, foreground, background, mono, foreground_high, background_high
-    ('body', 'light cyan', 'dark blue'),
-    ('header', 'white', 'dark cyan', 'bold'),
+    ('body', 'white', 'black'),
+    ('header', 'white', 'dark blue', 'bold'),
     ('footer', 'black', 'light gray'),
-    ('footer_key', 'white', 'dark cyan', 'bold'),
+    ('footer_key', 'white', 'dark blue', 'bold'),
     ('footer_text', 'black', 'light gray'),
-    ('selected', 'white', 'dark cyan', 'bold'),
-    ('selected_focus', 'white', 'dark green', 'bold'),
-    ('tree_line', 'dark cyan', 'dark blue'),
-    ('process_name', 'white', 'dark blue', 'bold'),
-    ('process_name_focus', 'white', 'dark green', 'bold'),
-    ('cpu_high', 'light red', 'dark blue', 'bold'),
-    ('cpu_high_focus', 'light red', 'dark green', 'bold'),
-    ('mem_high', 'yellow', 'dark blue'),
-    ('mem_high_focus', 'yellow', 'dark green'),
-    ('frame', 'light cyan', 'dark blue'),
+    ('selected', 'white', 'dark blue', 'bold'),
+    ('selected_focus', 'white', 'dark cyan', 'bold'),
+    ('tree_line', 'light gray', 'black'),
+    ('process_name', 'light cyan', 'black', 'bold'),
+    ('process_name_focus', 'white', 'dark cyan', 'bold'),
+    ('cpu_high', 'light red', 'black', 'bold'),
+    ('cpu_high_focus', 'light red', 'dark cyan', 'bold'),
+    ('mem_high', 'yellow', 'black'),
+    ('mem_high_focus', 'yellow', 'dark cyan'),
+    ('frame', 'light cyan', 'black'),
     ('frame_title', 'white', 'dark blue', 'bold'),
     ('dialog', 'black', 'light gray'),
     ('dialog_title', 'white', 'dark red', 'bold'),
     ('dialog_button', 'black', 'light gray'),
-    ('dialog_button_focus', 'white', 'dark cyan', 'bold'),
-    ('edit', 'white', 'dark blue'),
-    ('edit_focus', 'white', 'dark cyan'),
+    ('dialog_button_focus', 'white', 'dark blue', 'bold'),
+    ('edit', 'white', 'dark gray'),
+    ('edit_focus', 'white', 'dark blue'),
     ('error', 'white', 'dark red', 'bold'),
     ('success', 'white', 'dark green', 'bold'),
-    ('info', 'light cyan', 'dark blue'),
-    ('status_bar', 'white', 'dark cyan'),
+    ('info', 'light cyan', 'black'),
+    ('status_bar', 'white', 'dark blue'),
+    ('autorefresh_on', 'light green', 'black'),
+    ('autorefresh_off', 'light red', 'black'),
 ]
 
 
@@ -91,6 +93,7 @@ class ProcessWidget(urwid.WidgetWrap):
         cpu_w = 6
         mem_w = 6
         status_w = 8
+        ports_w = 18
         time_w = 12
         
         # Format fields
@@ -100,6 +103,8 @@ class ProcessWidget(urwid.WidgetWrap):
         cpu_str = f"{self.pinfo.cpu_percent:>{cpu_w-1}.1f}%"
         mem_str = f"{self.pinfo.memory_percent:>{mem_w-1}.1f}%"
         status_str = f"{self.pinfo.status[:status_w]:<{status_w}}"
+        ports_str = self.pinfo.listening_ports_str[:ports_w] if self.pinfo.listening_ports_str else ""
+        ports_str = f"{ports_str:<{ports_w}}"
         time_str = f"{self.pinfo.start_time_str:>{time_w}}"
         
         # Remaining space for name (with tree prefix)
@@ -134,6 +139,9 @@ class ProcessWidget(urwid.WidgetWrap):
         elif self.pinfo.memory_percent > 20:
             mem_attr = 'mem_high'
         
+        # Ports color (highlight if has listening ports)
+        ports_attr = 'info' if self.pinfo.listening_ports else 'body'
+        
         # Create columns
         cols = urwid.Columns([
             ('weight', 1, urwid.Text([('tree_line', prefix), ('process_name', self.pinfo.name)])),
@@ -142,6 +150,7 @@ class ProcessWidget(urwid.WidgetWrap):
             (cpu_w, urwid.Text((cpu_attr, cpu_str))),
             (mem_w, urwid.Text((mem_attr, mem_str))),
             (status_w, urwid.Text(('body', status_str))),
+            (ports_w, urwid.Text((ports_attr, ports_str))),
             (time_w, urwid.Text(('body', time_str))),
         ], dividechars=1)
         
@@ -151,6 +160,7 @@ class ProcessWidget(urwid.WidgetWrap):
             'process_name': 'process_name_focus',
             'cpu_high': 'cpu_high_focus',
             'mem_high': 'mem_high_focus',
+            'info': 'selected_focus',
         })
     
     def selectable(self):
@@ -248,13 +258,37 @@ class ProcessListBox(urwid.ListBox):
         return super().keypress(size, key)
 
 
+class ClickableHeader(urwid.Text):
+    """Clickable header column for sorting."""
+    
+    signals = ['click']
+    
+    def __init__(self, markup, sort_column: Optional[SortColumn] = None, align='left'):
+        super().__init__(markup, align=align)
+        self.sort_column = sort_column
+        self._selectable = sort_column is not None
+    
+    def selectable(self):
+        return self._selectable
+    
+    def mouse_event(self, size, event, button, col, row, focus):
+        if event == 'mouse press' and button == 1 and self.sort_column is not None:
+            self._emit('click', self.sort_column)
+            return True
+        return False
+    
+    def keypress(self, size, key):
+        return key
+
+
 class HeaderWidget(urwid.WidgetWrap):
-    """Column headers with sort indicators."""
+    """Column headers with sort indicators - clickable for sorting."""
     
     signals = ['sort_changed']
     
     def __init__(self, manager: ProcessManager):
         self.manager = manager
+        self._headers = {}
         widget = self._build_widget()
         super().__init__(widget)
     
@@ -270,52 +304,130 @@ class HeaderWidget(urwid.WidgetWrap):
         cpu_w = 6
         mem_w = 6
         status_w = 8
+        ports_w = 18
         time_w = 12
         
+        # Create clickable headers
+        name_h = ClickableHeader(('header', f"{_('NAME')}{sort_indicator(SortColumn.NAME)}"), SortColumn.NAME)
+        pid_h = ClickableHeader(('header', f"{_('PID')}{sort_indicator(SortColumn.PID)}"), SortColumn.PID)
+        user_h = ClickableHeader(('header', f"{_('USER')}{sort_indicator(SortColumn.USER)}"), SortColumn.USER)
+        cpu_h = ClickableHeader(('header', f"{_('CPU%')}{sort_indicator(SortColumn.CPU)}"), SortColumn.CPU)
+        mem_h = ClickableHeader(('header', f"{_('MEM%')}{sort_indicator(SortColumn.MEMORY)}"), SortColumn.MEMORY)
+        status_h = ClickableHeader(('header', _("STATUS")), None)  # Not sortable
+        ports_h = ClickableHeader(('header', _("PORTS")), None)  # Not sortable
+        time_h = ClickableHeader(('header', f"{_('STARTED')}{sort_indicator(SortColumn.START_TIME)}"), SortColumn.START_TIME)
+        
+        # Connect signals
+        for h in [name_h, pid_h, user_h, cpu_h, mem_h, time_h]:
+            if h.sort_column is not None:
+                urwid.connect_signal(h, 'click', self._on_header_click)
+        
         cols = urwid.Columns([
-            ('weight', 1, urwid.Text(('header', f"{_('NAME')}{sort_indicator(SortColumn.NAME)}"))),
-            (pid_w, urwid.Text(('header', f"{_('PID')}{sort_indicator(SortColumn.PID)}"))),
-            (user_w, urwid.Text(('header', f"{_('USER')}{sort_indicator(SortColumn.USER)}"))),
-            (cpu_w, urwid.Text(('header', f"{_('CPU%')}{sort_indicator(SortColumn.CPU)}"))),
-            (mem_w, urwid.Text(('header', f"{_('MEM%')}{sort_indicator(SortColumn.MEMORY)}"))),
-            (status_w, urwid.Text(('header', _("STATUS")))),
-            (time_w, urwid.Text(('header', f"{_('STARTED')}{sort_indicator(SortColumn.START_TIME)}"))),
+            ('weight', 1, name_h),
+            (pid_w, pid_h),
+            (user_w, user_h),
+            (cpu_w, cpu_h),
+            (mem_w, mem_h),
+            (status_w, status_h),
+            (ports_w, ports_h),
+            (time_w, time_h),
         ], dividechars=1)
         
         return urwid.AttrMap(cols, 'header')
+    
+    def _on_header_click(self, widget, sort_column):
+        """Handle header click for sorting."""
+        self._emit('sort_changed', sort_column)
     
     def update(self):
         """Update header to reflect current sort."""
         self._w = self._build_widget()
 
 
-class FooterWidget(urwid.WidgetWrap):
-    """Function key bar at the bottom."""
+class ClickableText(urwid.Text):
+    """Text widget that responds to mouse clicks."""
     
-    def __init__(self):
+    signals = ['click']
+    
+    def __init__(self, markup, action_key: str, align='left'):
+        super().__init__(markup, align=align)
+        self.action_key = action_key
+        self._selectable = True
+    
+    def selectable(self):
+        return True
+    
+    def mouse_event(self, size, event, button, col, row, focus):
+        if event == 'mouse press' and button == 1:
+            self._emit('click', self.action_key)
+            return True
+        return False
+    
+    def keypress(self, size, key):
+        return key
+
+
+class FooterWidget(urwid.WidgetWrap):
+    """Function key bar at the bottom - clickable."""
+    
+    signals = ['action']
+    
+    def __init__(self, auto_refresh: bool = True):
+        self._buttons = {}
+        self._auto_refresh = auto_refresh
         widget = self._build_widget()
         super().__init__(widget)
     
     def _build_widget(self) -> urwid.Widget:
         keys = [
-            ("F1", _("Help")),
-            ("F2", _("Details")),
-            ("F3", _("Search")),
-            ("F4", _("Filter")),
-            ("F5", _("Refresh")),
-            ("F6", _("Sort")),
-            ("F7", _("Kill")),
-            ("F8", _("Signal")),
-            ("F9", _("Tree+-")),
-            ("F10", _("Quit")),
+            ("F1", _("Help"), "f1"),
+            ("F2", _("Details"), "f2"),
+            ("F3", _("Search"), "f3"),
+            ("F4", _("Filter"), "f4"),
+            ("F5", _("Refresh"), "f5"),
+            ("F6", _("Sort"), "f6"),
+            ("F7", _("Kill"), "f7"),
+            ("F8", _("Signal"), "f8"),
+            ("F9", _("Tree+-"), "f9"),
+            ("F10", _("Quit"), "f10"),
         ]
         
         cols = []
-        for key, label in keys:
-            cols.append(('pack', urwid.Text(('footer_key', f" {key} "))))
-            cols.append(('pack', urwid.Text(('footer_text', f"{label} "))))
+        for key, label, action in keys:
+            key_widget = ClickableText(('footer_key', f" {key} "), action)
+            label_widget = ClickableText(('footer_text', f"{label} "), action)
+            
+            urwid.connect_signal(key_widget, 'click', self._on_click)
+            urwid.connect_signal(label_widget, 'click', self._on_click)
+            
+            self._buttons[action] = (key_widget, label_widget)
+            cols.append(('pack', key_widget))
+            cols.append(('pack', label_widget))
+        
+        # Add auto-refresh toggle button
+        auto_key = ClickableText(('footer_key', " a "), "auto")
+        if self._auto_refresh:
+            auto_label = ClickableText(('autorefresh_on', _("Auto:ON ")), "auto")
+        else:
+            auto_label = ClickableText(('autorefresh_off', _("Auto:OFF")), "auto")
+        
+        urwid.connect_signal(auto_key, 'click', self._on_click)
+        urwid.connect_signal(auto_label, 'click', self._on_click)
+        
+        self._buttons['auto'] = (auto_key, auto_label)
+        cols.append(('pack', auto_key))
+        cols.append(('pack', auto_label))
         
         return urwid.AttrMap(urwid.Columns(cols), 'footer')
+    
+    def set_auto_refresh(self, enabled: bool):
+        """Update auto-refresh button state."""
+        self._auto_refresh = enabled
+        self._w = self._build_widget()
+    
+    def _on_click(self, widget, action_key):
+        """Handle button click."""
+        self._emit('action', action_key)
 
 
 class StatusBar(urwid.WidgetWrap):
@@ -325,6 +437,7 @@ class StatusBar(urwid.WidgetWrap):
         self.manager = manager
         self._message = ""
         self._message_attr = "status_bar"
+        self._auto_refresh = True
         widget = self._build_widget()
         super().__init__(widget)
     
@@ -332,17 +445,32 @@ class StatusBar(urwid.WidgetWrap):
         total = len(self.manager.processes)
         shown = len(self.manager.flat_list)
         
-        status = " " + _("Processes: {shown}/{total}").format(shown=shown, total=total)
+        parts = []
+        
+        # Auto-refresh indicator
+        if self._auto_refresh:
+            parts.append(('autorefresh_on', " [Auto] "))
+        else:
+            parts.append(('autorefresh_off', " [Paused] "))
+        
+        status = _("Processes: {shown}/{total}").format(shown=shown, total=total)
         if self.manager.filter_pattern:
             mode = _("regex") if self.manager.filter_regex else _("simple")
             status += " | " + _("Filter ({mode}): {pattern}").format(mode=mode, pattern=self.manager.filter_pattern)
         
         if self._message:
-            text = urwid.Text([(self._message_attr, f" {self._message} "), ('status_bar', status)])
+            parts.append((self._message_attr, f" {self._message} "))
+            parts.append(('status_bar', " | " + status))
         else:
-            text = urwid.Text(('status_bar', status))
+            parts.append(('status_bar', status))
         
+        text = urwid.Text(parts)
         return urwid.AttrMap(text, 'status_bar')
+    
+    def set_auto_refresh(self, enabled: bool):
+        """Set auto-refresh state."""
+        self._auto_refresh = enabled
+        self._w = self._build_widget()
     
     def set_message(self, message: str, attr: str = 'status_bar'):
         """Set a temporary message."""
@@ -642,40 +770,43 @@ class HelpDialog(DialogBase):
     
     def __init__(self):
         help_text = _("""
-PJPS - Process Viewer on Steroids
-
-KEYBOARD SHORTCUTS:
-  F1, h, ?     Show this help
-  F2, d        Show process details
-  F3, /        Search/filter processes
-  F4           Toggle regex filter
-  F5, r        Refresh process list
-  F6, s        Sort by column
-  F7, k        Kill process (SIGKILL)
-  F8, K        Send signal to process
-  F9, +/-      Expand/collapse all
-  F10, q       Quit
-  
-  Enter/Space  Toggle tree expand/collapse
-  Arrow keys   Navigate
-  Page Up/Down Scroll page
-  Home/End     Go to first/last
-
-MOUSE:
-  Click [+]/[-] to expand/collapse
-  Click process to select
-
-SORTING:
-  1  Sort by CPU
-  2  Sort by Memory
-  3  Sort by PID
-  4  Sort by Name
-  5  Sort by User
-  6  Sort by Start Time
-
-Copyright (c) 2026 Paige Julianne Sullivan
-Licensed under the MIT License
-""")
+ PJPS - Process Viewer on Steroids
+ 
+ KEYBOARD SHORTCUTS:
+   F1, h, ?     Show this help
+   F2, d        Show process details
+   F3, /        Search/filter processes
+   F4           Toggle regex filter
+   F5, r        Refresh process list
+   F6, s        Sort by column
+   F7, k        Kill process (SIGKILL)
+   F8, K        Send signal to process
+   F9, +/-      Expand/collapse all
+   F10, q       Quit
+   
+   a            Toggle auto-refresh
+   Enter/Space  Toggle tree expand/collapse
+   Arrow keys   Navigate
+   Page Up/Down Scroll page
+   Home/End     Go to first/last
+ 
+ MOUSE:
+   Click on function keys (F1-F10) to activate
+   Click column headers to sort
+   Click [+]/[-] to expand/collapse
+   Click process to select
+ 
+ SORTING:
+   1  Sort by CPU
+   2  Sort by Memory
+   3  Sort by PID
+   4  Sort by Name
+   5  Sort by User
+   6  Sort by Start Time
+ 
+ Copyright (c) 2026 Paige Julianne Sullivan
+ Licensed under the MIT License
+ """)
         text = urwid.Text(('dialog', help_text.strip()))
         
         super().__init__(
@@ -701,14 +832,19 @@ class PJPSTUI:
         self.manager = ProcessManager()
         self.manager.refresh()
         
+        # Auto-refresh state
+        self._auto_refresh = True
+        
         # Build UI components
         self.header = HeaderWidget(self.manager)
         self.process_list = ProcessListBox(self.manager)
         self.status_bar = StatusBar(self.manager)
-        self.footer = FooterWidget()
+        self.footer = FooterWidget(auto_refresh=self._auto_refresh)
         
         # Connect signals
         urwid.connect_signal(self.process_list, 'process_selected', self._on_process_selected)
+        urwid.connect_signal(self.footer, 'action', self._on_footer_action)
+        urwid.connect_signal(self.header, 'sort_changed', self._on_header_sort)
         
         # Main frame
         title = urwid.Text(('frame_title', " " + _("PJPS - Process Viewer") + " "), align='center')
@@ -747,11 +883,71 @@ class PJPSTUI:
     
     def _schedule_refresh(self):
         """Schedule next auto-refresh."""
+        if not self._auto_refresh:
+            return
+        
         def callback(loop, data):
-            self._do_refresh()
+            if self._auto_refresh:
+                self._do_refresh()
             self._schedule_refresh()
         
         self._refresh_alarm = self.loop.set_alarm_in(2.0, callback)
+    
+    def _toggle_auto_refresh(self):
+        """Toggle auto-refresh on/off."""
+        self._auto_refresh = not self._auto_refresh
+        self.status_bar.set_auto_refresh(self._auto_refresh)
+        self.footer.set_auto_refresh(self._auto_refresh)
+        
+        if self._auto_refresh:
+            self.status_bar.set_message(_("Auto-refresh enabled"), 'success')
+            self._schedule_refresh()
+        else:
+            self.status_bar.set_message(_("Auto-refresh paused"), 'info')
+            # Cancel existing alarm
+            if self._refresh_alarm:
+                self.loop.remove_alarm(self._refresh_alarm)
+                self._refresh_alarm = None
+    
+    def _on_footer_action(self, widget, action_key):
+        """Handle footer button click."""
+        # Map action keys to the same handlers as keyboard
+        action_map = {
+            'f1': lambda: self._show_help(),
+            'f2': lambda: self._show_details(),
+            'f3': lambda: self._show_search(),
+            'f4': lambda: self._toggle_filter_mode(),
+            'f5': lambda: (self._do_refresh(), self.status_bar.set_message(_("Refreshed"), 'success')),
+            'f6': lambda: self._show_sort(),
+            'f7': lambda: self._kill_process(),
+            'f8': lambda: self._show_signal(),
+            'f9': lambda: self._toggle_all_expansion(),
+            'f10': lambda: (_ for _ in ()).throw(urwid.ExitMainLoop()),
+            'auto': lambda: self._toggle_auto_refresh(),
+        }
+        
+        handler = action_map.get(action_key)
+        if handler:
+            handler()
+    
+    def _on_header_sort(self, widget, sort_column):
+        """Handle header column click for sorting."""
+        self._set_sort(sort_column)
+    
+    def _toggle_filter_mode(self):
+        """Toggle regex mode for filter."""
+        self.manager.filter_regex = not self.manager.filter_regex
+        self.manager.set_filter(self.manager.filter_pattern, self.manager.filter_regex)
+        self.process_list._rebuild_widgets()
+        self.status_bar.update()
+    
+    def _toggle_all_expansion(self):
+        """Toggle all tree expansion."""
+        if any(p.expanded for p in self.manager.processes.values()):
+            self.manager.collapse_all()
+        else:
+            self.manager.expand_all()
+        self.process_list._rebuild_widgets()
     
     def _do_refresh(self):
         """Perform refresh."""
@@ -759,7 +955,7 @@ class PJPSTUI:
         self.header.update()
         self.status_bar.update()
     
-    def _on_process_selected(self, pinfo: ProcessInfo):
+    def _on_process_selected(self, widget, pinfo: ProcessInfo):
         """Handle process selection."""
         self.status_bar.set_message(_("Selected: {name} (PID {pid})").format(name=pinfo.name, pid=pinfo.pid))
     
@@ -801,11 +997,7 @@ class PJPSTUI:
             self._show_search()
         
         elif key == 'f4':
-            # Toggle regex mode
-            self.manager.filter_regex = not self.manager.filter_regex
-            self.manager.set_filter(self.manager.filter_pattern, self.manager.filter_regex)
-            self.process_list._rebuild_widgets()
-            self.status_bar.update()
+            self._toggle_filter_mode()
         
         elif key in ('f5', 'r'):
             self._do_refresh()
@@ -821,12 +1013,10 @@ class PJPSTUI:
             self._show_signal()
         
         elif key == 'f9':
-            # Toggle all expansion
-            if any(p.expanded for p in self.manager.processes.values()):
-                self.manager.collapse_all()
-            else:
-                self.manager.expand_all()
-            self.process_list._rebuild_widgets()
+            self._toggle_all_expansion()
+        
+        elif key in ('a', 'A'):
+            self._toggle_auto_refresh()
         
         elif key == '+':
             self.manager.expand_all()
