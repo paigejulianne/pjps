@@ -1,0 +1,542 @@
+# Korean translation for PJPS
+# Copyright (C) 2026 Paige Julianne Sullivan
+# This file is distributed under the same license as the pjps package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pjps 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/paigejulianne/pjps/issues\n"
+"POT-Creation-Date: 2026-01-20 09:54-0500\n"
+"PO-Revision-Date: 2026-01-20 10:00-0500\n"
+"Last-Translator: PJPS Team\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Hangup"
+msgstr "끊기"
+
+msgid "Interrupt"
+msgstr "인터럽트"
+
+msgid "Quit"
+msgstr "종료"
+
+msgid "Illegal instruction"
+msgstr "잘못된 명령"
+
+msgid "Trace/breakpoint trap"
+msgstr "추적/중단점 트랩"
+
+msgid "Aborted"
+msgstr "중단됨"
+
+msgid "Bus error"
+msgstr "버스 오류"
+
+msgid "Floating point exception"
+msgstr "부동소수점 예외"
+
+msgid "Killed"
+msgstr "종료됨"
+
+msgid "User defined signal 1"
+msgstr "사용자 정의 시그널 1"
+
+msgid "Segmentation fault"
+msgstr "세그멘테이션 오류"
+
+msgid "User defined signal 2"
+msgstr "사용자 정의 시그널 2"
+
+msgid "Broken pipe"
+msgstr "파이프 끊김"
+
+msgid "Alarm clock"
+msgstr "알람"
+
+msgid "Terminated"
+msgstr "종료됨"
+
+msgid "Stack fault"
+msgstr "스택 오류"
+
+msgid "Child exited"
+msgstr "자식 프로세스 종료"
+
+msgid "Continued"
+msgstr "계속됨"
+
+msgid "Stopped (signal)"
+msgstr "정지됨 (시그널)"
+
+msgid "Stopped"
+msgstr "정지됨"
+
+msgid "Stopped (tty input)"
+msgstr "정지됨 (tty 입력)"
+
+msgid "Stopped (tty output)"
+msgstr "정지됨 (tty 출력)"
+
+msgid "Urgent I/O condition"
+msgstr "긴급 I/O 상태"
+
+msgid "CPU time limit exceeded"
+msgstr "CPU 시간 제한 초과"
+
+msgid "File size limit exceeded"
+msgstr "파일 크기 제한 초과"
+
+msgid "Virtual timer expired"
+msgstr "가상 타이머 만료"
+
+msgid "Profiling timer expired"
+msgstr "프로파일링 타이머 만료"
+
+msgid "Window changed"
+msgstr "창 변경됨"
+
+msgid "I/O possible"
+msgstr "I/O 가능"
+
+msgid "Power failure"
+msgstr "전원 장애"
+
+msgid "Bad system call"
+msgstr "잘못된 시스템 호출"
+
+msgid "N/A"
+msgstr "해당없음"
+
+#, python-brace-format
+msgid "Invalid signal number: {sig}"
+msgstr "잘못된 시그널 번호: {sig}"
+
+#, python-brace-format
+msgid "Sent {sig_name} to PID {pid}"
+msgstr "PID {pid}에 {sig_name} 전송됨"
+
+msgid "Requires elevated privileges"
+msgstr "상승된 권한이 필요합니다"
+
+#, python-brace-format
+msgid "Sent {sig_name} to PID {pid} (via sudo)"
+msgstr "PID {pid}에 {sig_name} 전송됨 (sudo 경유)"
+
+msgid "Incorrect password"
+msgstr "잘못된 비밀번호"
+
+#, python-brace-format
+msgid "Failed: {error}"
+msgstr "실패: {error}"
+
+#, python-brace-format
+msgid "Process {pid} no longer exists"
+msgstr "프로세스 {pid}가 더 이상 존재하지 않습니다"
+
+msgid "Permission denied"
+msgstr "권한이 거부됨"
+
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "오류: {error}"
+
+msgid "PID"
+msgstr "PID"
+
+msgid "Parent PID"
+msgstr "부모 PID"
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Command"
+msgstr "명령"
+
+msgid "User"
+msgstr "사용자"
+
+msgid "Status"
+msgstr "상태"
+
+msgid "CPU %"
+msgstr "CPU %"
+
+msgid "Memory %"
+msgstr "메모리 %"
+
+msgid "Memory RSS"
+msgstr "메모리 RSS"
+
+msgid "Memory VMS"
+msgstr "메모리 VMS"
+
+msgid "Threads"
+msgstr "스레드"
+
+msgid "Nice"
+msgstr "Nice"
+
+msgid "Started"
+msgstr "시작됨"
+
+msgid "Working Dir"
+msgstr "작업 디렉토리"
+
+msgid "Read Bytes"
+msgstr "읽은 바이트"
+
+msgid "Write Bytes"
+msgstr "쓴 바이트"
+
+msgid "Open FDs"
+msgstr "열린 FD"
+
+msgid "Connections"
+msgstr "연결"
+
+msgid "Error"
+msgstr "오류"
+
+msgid "Process no longer exists"
+msgstr "프로세스가 더 이상 존재하지 않습니다"
+
+msgid "Password:"
+msgstr "비밀번호:"
+
+#, python-brace-format
+msgid "Send Signal to {name} (PID {pid})"
+msgstr "{name}(PID {pid})에 시그널 전송"
+
+msgid "Select signal to send:"
+msgstr "전송할 시그널 선택:"
+
+#, python-brace-format
+msgid "Details - {name} (PID {pid})"
+msgstr "상세 - {name}(PID {pid})"
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "Filter:"
+msgstr "필터:"
+
+msgid "Regex"
+msgstr "정규식"
+
+msgid "Clear"
+msgstr "지우기"
+
+msgid "Process Name"
+msgstr "프로세스 이름"
+
+msgid "Mem %"
+msgstr "메모리 %"
+
+msgid "Details"
+msgstr "상세"
+
+msgid "Send Signal..."
+msgstr "시그널 전송..."
+
+msgid "Terminate (SIGTERM)"
+msgstr "종료 (SIGTERM)"
+
+msgid "Kill (SIGKILL)"
+msgstr "강제종료 (SIGKILL)"
+
+msgid "Expand All"
+msgstr "모두 펼치기"
+
+msgid "Collapse All"
+msgstr "모두 접기"
+
+#, python-brace-format
+msgid ""
+"Sending {sig_name} to {name} (PID {pid})\n"
+"owned by {user} requires elevated privileges."
+msgstr ""
+"{name}(PID {pid})에 {sig_name} 전송\n"
+"{user} 소유는 상승된 권한이 필요합니다."
+
+msgid "Authentication Required"
+msgstr "인증 필요"
+
+msgid "Success"
+msgstr "성공"
+
+#, python-brace-format
+msgid "Processes: {shown}/{total}"
+msgstr "프로세스: {shown}/{total}"
+
+msgid "regex"
+msgstr "정규식"
+
+msgid "simple"
+msgstr "단순"
+
+#, python-brace-format
+msgid "Filter ({mode}): {pattern}"
+msgstr "필터 ({mode}): {pattern}"
+
+msgid "PJPS - Process Viewer"
+msgstr "PJPS - 프로세스 뷰어"
+
+msgid "Refresh"
+msgstr "새로고침"
+
+msgid "Signal"
+msgstr "시그널"
+
+msgid "Terminate"
+msgstr "종료"
+
+msgid "Kill"
+msgstr "강제종료"
+
+msgid "File"
+msgstr "파일"
+
+msgid "View"
+msgstr "보기"
+
+msgid "Sort By"
+msgstr "정렬 기준"
+
+msgid "CPU Usage"
+msgstr "CPU 사용량"
+
+msgid "Memory Usage"
+msgstr "메모리 사용량"
+
+msgid "Start Time"
+msgstr "시작 시간"
+
+msgid "Process"
+msgstr "프로세스"
+
+msgid "Help"
+msgstr "도움말"
+
+msgid "About"
+msgstr "정보"
+
+msgid "Refreshed"
+msgstr "새로고침됨"
+
+msgid "About PJPS"
+msgstr "PJPS 정보"
+
+msgid "PJPS - Process Viewer on Steroids"
+msgstr "PJPS - 강력한 프로세스 뷰어"
+
+#, python-brace-format
+msgid "Version {version}"
+msgstr "버전 {version}"
+
+msgid ""
+"A powerful process management utility\n"
+"with TUI and GUI interfaces."
+msgstr ""
+"TUI와 GUI 인터페이스를 갖춘\n"
+"강력한 프로세스 관리 유틸리티."
+
+msgid ""
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"Licensed under the MIT License"
+msgstr ""
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"MIT 라이선스"
+
+msgid "PJPS - A powerful process viewer with TUI and GUI interfaces"
+msgstr "PJPS - TUI와 GUI 인터페이스를 갖춘 강력한 프로세스 뷰어"
+
+msgid "Copyright (c) 2026 Paige Julianne Sullivan - MIT License"
+msgstr "Copyright (c) 2026 Paige Julianne Sullivan - MIT 라이선스"
+
+msgid "Launch terminal user interface (default)"
+msgstr "터미널 사용자 인터페이스 실행 (기본값)"
+
+msgid "Launch graphical user interface"
+msgstr "그래픽 사용자 인터페이스 실행"
+
+msgid "Disable auto-refresh (useful for debugging)"
+msgstr "자동 새로고침 비활성화 (디버깅에 유용)"
+
+#, python-brace-format
+msgid "Error: Could not import TUI module: {error}"
+msgstr "오류: TUI 모듈을 가져올 수 없습니다: {error}"
+
+msgid "Make sure urwid is installed: pip install urwid"
+msgstr "urwid가 설치되어 있는지 확인하세요: pip install urwid"
+
+#, python-brace-format
+msgid "Error launching TUI: {error}"
+msgstr "TUI 실행 오류: {error}"
+
+#, python-brace-format
+msgid "Error: Could not import GUI module: {error}"
+msgstr "오류: GUI 모듈을 가져올 수 없습니다: {error}"
+
+msgid "Make sure tkinter is available."
+msgstr "tkinter가 사용 가능한지 확인하세요."
+
+#, python-brace-format
+msgid "Error launching GUI: {error}"
+msgstr "GUI 실행 오류: {error}"
+
+msgid "NAME"
+msgstr "이름"
+
+msgid "USER"
+msgstr "사용자"
+
+msgid "CPU%"
+msgstr "CPU%"
+
+msgid "MEM%"
+msgstr "메모리%"
+
+msgid "STATUS"
+msgstr "상태"
+
+msgid "STARTED"
+msgstr "시작"
+
+msgid "Search"
+msgstr "검색"
+
+msgid "Filter"
+msgstr "필터"
+
+msgid "Sort"
+msgstr "정렬"
+
+msgid "Tree+-"
+msgstr "트리+-"
+
+msgid "Pattern: "
+msgstr "패턴: "
+
+msgid "Use Regex"
+msgstr "정규식 사용"
+
+msgid "Search / Filter"
+msgstr "검색/필터"
+
+msgid "OK"
+msgstr "확인"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Process ID"
+msgstr "프로세스 ID"
+
+msgid "Descending order"
+msgstr "내림차순"
+
+#, python-brace-format
+msgid "Send signal to: {name} (PID {pid})"
+msgstr "시그널 전송 대상: {name}(PID {pid})"
+
+msgid "Send Signal"
+msgstr "시그널 전송"
+
+msgid "Send"
+msgstr "전송"
+
+#, python-brace-format
+msgid "Sending {sig_name} to "
+msgstr "{sig_name} 전송 중 "
+
+msgid "owned by "
+msgstr "소유자 "
+
+msgid "requires elevated privileges."
+msgstr "상승된 권한이 필요합니다."
+
+msgid "Password: "
+msgstr "비밀번호: "
+
+#, python-brace-format
+msgid "Process Details - {name} (PID {pid})"
+msgstr "프로세스 상세 - {name}(PID {pid})"
+
+msgid ""
+"\n"
+"PJPS - Process Viewer on Steroids\n"
+"\n"
+"KEYBOARD SHORTCUTS:\n"
+"  F1, h, ?     Show this help\n"
+"  F2, d        Show process details\n"
+"  F3, /        Search/filter processes\n"
+"  F4           Toggle regex filter\n"
+"  F5, r        Refresh process list\n"
+"  F6, s        Sort by column\n"
+"  F7, k        Kill process (SIGKILL)\n"
+"  F8, K        Send signal to process\n"
+"  F9, +/-      Expand/collapse all\n"
+"  F10, q       Quit\n"
+"  \n"
+"  Enter/Space  Toggle tree expand/collapse\n"
+"  Arrow keys   Navigate\n"
+"  Page Up/Down Scroll page\n"
+"  Home/End     Go to first/last\n"
+"\n"
+"MOUSE:\n"
+"  Click [+]/[-] to expand/collapse\n"
+"  Click process to select\n"
+"\n"
+"SORTING:\n"
+"  1  Sort by CPU\n"
+"  2  Sort by Memory\n"
+"  3  Sort by PID\n"
+"  4  Sort by Name\n"
+"  5  Sort by User\n"
+"  6  Sort by Start Time\n"
+"\n"
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"Licensed under the MIT License\n"
+msgstr ""
+"\n"
+"PJPS - 강력한 프로세스 뷰어\n"
+"\n"
+"키보드 단축키:\n"
+"  F1, h, ?     이 도움말 표시\n"
+"  F2, d        프로세스 상세 표시\n"
+"  F3, /        프로세스 검색/필터\n"
+"  F4           정규식 필터 전환\n"
+"  F5, r        프로세스 목록 새로고침\n"
+"  F6, s        열로 정렬\n"
+"  F7, k        프로세스 강제종료 (SIGKILL)\n"
+"  F8, K        프로세스에 시그널 전송\n"
+"  F9, +/-      모두 펼치기/접기\n"
+"  F10, q       종료\n"
+"  \n"
+"  Enter/Space  트리 펼치기/접기 전환\n"
+"  화살표 키    탐색\n"
+"  Page Up/Down 페이지 스크롤\n"
+"  Home/End     처음/끝으로 이동\n"
+"\n"
+"마우스:\n"
+"  [+]/[-] 클릭하여 펼치기/접기\n"
+"  프로세스 클릭하여 선택\n"
+"\n"
+"정렬:\n"
+"  1  CPU로 정렬\n"
+"  2  메모리로 정렬\n"
+"  3  PID로 정렬\n"
+"  4  이름으로 정렬\n"
+"  5  사용자로 정렬\n"
+"  6  시작 시간으로 정렬\n"
+"\n"
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"MIT 라이선스\n"
+
+#, python-brace-format
+msgid "Selected: {name} (PID {pid})"
+msgstr "선택됨: {name}(PID {pid})"

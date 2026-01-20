@@ -1,0 +1,542 @@
+# Japanese translation for PJPS
+# Copyright (C) 2026 Paige Julianne Sullivan
+# This file is distributed under the same license as the pjps package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pjps 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/paigejulianne/pjps/issues\n"
+"POT-Creation-Date: 2026-01-20 09:54-0500\n"
+"PO-Revision-Date: 2026-01-20 10:00-0500\n"
+"Last-Translator: PJPS Team\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Hangup"
+msgstr "ハングアップ"
+
+msgid "Interrupt"
+msgstr "割り込み"
+
+msgid "Quit"
+msgstr "終了"
+
+msgid "Illegal instruction"
+msgstr "不正な命令"
+
+msgid "Trace/breakpoint trap"
+msgstr "トレース/ブレークポイント"
+
+msgid "Aborted"
+msgstr "中断"
+
+msgid "Bus error"
+msgstr "バスエラー"
+
+msgid "Floating point exception"
+msgstr "浮動小数点例外"
+
+msgid "Killed"
+msgstr "強制終了"
+
+msgid "User defined signal 1"
+msgstr "ユーザー定義シグナル1"
+
+msgid "Segmentation fault"
+msgstr "セグメンテーション違反"
+
+msgid "User defined signal 2"
+msgstr "ユーザー定義シグナル2"
+
+msgid "Broken pipe"
+msgstr "パイプ破損"
+
+msgid "Alarm clock"
+msgstr "アラーム"
+
+msgid "Terminated"
+msgstr "終了"
+
+msgid "Stack fault"
+msgstr "スタック障害"
+
+msgid "Child exited"
+msgstr "子プロセス終了"
+
+msgid "Continued"
+msgstr "継続"
+
+msgid "Stopped (signal)"
+msgstr "停止（シグナル）"
+
+msgid "Stopped"
+msgstr "停止"
+
+msgid "Stopped (tty input)"
+msgstr "停止（tty入力）"
+
+msgid "Stopped (tty output)"
+msgstr "停止（tty出力）"
+
+msgid "Urgent I/O condition"
+msgstr "緊急I/O状態"
+
+msgid "CPU time limit exceeded"
+msgstr "CPU時間制限超過"
+
+msgid "File size limit exceeded"
+msgstr "ファイルサイズ制限超過"
+
+msgid "Virtual timer expired"
+msgstr "仮想タイマー満了"
+
+msgid "Profiling timer expired"
+msgstr "プロファイリングタイマー満了"
+
+msgid "Window changed"
+msgstr "ウィンドウ変更"
+
+msgid "I/O possible"
+msgstr "I/O可能"
+
+msgid "Power failure"
+msgstr "電源障害"
+
+msgid "Bad system call"
+msgstr "不正なシステムコール"
+
+msgid "N/A"
+msgstr "該当なし"
+
+#, python-brace-format
+msgid "Invalid signal number: {sig}"
+msgstr "無効なシグナル番号: {sig}"
+
+#, python-brace-format
+msgid "Sent {sig_name} to PID {pid}"
+msgstr "PID {pid} に {sig_name} を送信しました"
+
+msgid "Requires elevated privileges"
+msgstr "昇格された権限が必要です"
+
+#, python-brace-format
+msgid "Sent {sig_name} to PID {pid} (via sudo)"
+msgstr "PID {pid} に {sig_name} を送信しました（sudo経由）"
+
+msgid "Incorrect password"
+msgstr "パスワードが正しくありません"
+
+#, python-brace-format
+msgid "Failed: {error}"
+msgstr "失敗: {error}"
+
+#, python-brace-format
+msgid "Process {pid} no longer exists"
+msgstr "プロセス {pid} は存在しません"
+
+msgid "Permission denied"
+msgstr "アクセスが拒否されました"
+
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "エラー: {error}"
+
+msgid "PID"
+msgstr "PID"
+
+msgid "Parent PID"
+msgstr "親PID"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Command"
+msgstr "コマンド"
+
+msgid "User"
+msgstr "ユーザー"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "CPU %"
+msgstr "CPU %"
+
+msgid "Memory %"
+msgstr "メモリ %"
+
+msgid "Memory RSS"
+msgstr "メモリ RSS"
+
+msgid "Memory VMS"
+msgstr "メモリ VMS"
+
+msgid "Threads"
+msgstr "スレッド"
+
+msgid "Nice"
+msgstr "Nice値"
+
+msgid "Started"
+msgstr "開始時刻"
+
+msgid "Working Dir"
+msgstr "作業ディレクトリ"
+
+msgid "Read Bytes"
+msgstr "読み取りバイト"
+
+msgid "Write Bytes"
+msgstr "書き込みバイト"
+
+msgid "Open FDs"
+msgstr "オープンFD"
+
+msgid "Connections"
+msgstr "接続数"
+
+msgid "Error"
+msgstr "エラー"
+
+msgid "Process no longer exists"
+msgstr "プロセスは存在しません"
+
+msgid "Password:"
+msgstr "パスワード:"
+
+#, python-brace-format
+msgid "Send Signal to {name} (PID {pid})"
+msgstr "{name}（PID {pid}）にシグナルを送信"
+
+msgid "Select signal to send:"
+msgstr "送信するシグナルを選択:"
+
+#, python-brace-format
+msgid "Details - {name} (PID {pid})"
+msgstr "詳細 - {name}（PID {pid}）"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Filter:"
+msgstr "フィルター:"
+
+msgid "Regex"
+msgstr "正規表現"
+
+msgid "Clear"
+msgstr "クリア"
+
+msgid "Process Name"
+msgstr "プロセス名"
+
+msgid "Mem %"
+msgstr "メモリ %"
+
+msgid "Details"
+msgstr "詳細"
+
+msgid "Send Signal..."
+msgstr "シグナルを送信..."
+
+msgid "Terminate (SIGTERM)"
+msgstr "終了（SIGTERM）"
+
+msgid "Kill (SIGKILL)"
+msgstr "強制終了（SIGKILL）"
+
+msgid "Expand All"
+msgstr "すべて展開"
+
+msgid "Collapse All"
+msgstr "すべて折りたたむ"
+
+#, python-brace-format
+msgid ""
+"Sending {sig_name} to {name} (PID {pid})\n"
+"owned by {user} requires elevated privileges."
+msgstr ""
+"{name}（PID {pid}）に {sig_name} を送信\n"
+"所有者 {user} には昇格された権限が必要です。"
+
+msgid "Authentication Required"
+msgstr "認証が必要です"
+
+msgid "Success"
+msgstr "成功"
+
+#, python-brace-format
+msgid "Processes: {shown}/{total}"
+msgstr "プロセス: {shown}/{total}"
+
+msgid "regex"
+msgstr "正規表現"
+
+msgid "simple"
+msgstr "単純"
+
+#, python-brace-format
+msgid "Filter ({mode}): {pattern}"
+msgstr "フィルター（{mode}）: {pattern}"
+
+msgid "PJPS - Process Viewer"
+msgstr "PJPS - プロセスビューアー"
+
+msgid "Refresh"
+msgstr "更新"
+
+msgid "Signal"
+msgstr "シグナル"
+
+msgid "Terminate"
+msgstr "終了"
+
+msgid "Kill"
+msgstr "強制終了"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "View"
+msgstr "表示"
+
+msgid "Sort By"
+msgstr "並べ替え"
+
+msgid "CPU Usage"
+msgstr "CPU使用率"
+
+msgid "Memory Usage"
+msgstr "メモリ使用率"
+
+msgid "Start Time"
+msgstr "開始時刻"
+
+msgid "Process"
+msgstr "プロセス"
+
+msgid "Help"
+msgstr "ヘルプ"
+
+msgid "About"
+msgstr "について"
+
+msgid "Refreshed"
+msgstr "更新しました"
+
+msgid "About PJPS"
+msgstr "PJPSについて"
+
+msgid "PJPS - Process Viewer on Steroids"
+msgstr "PJPS - 強力なプロセスビューアー"
+
+#, python-brace-format
+msgid "Version {version}"
+msgstr "バージョン {version}"
+
+msgid ""
+"A powerful process management utility\n"
+"with TUI and GUI interfaces."
+msgstr ""
+"TUIとGUIインターフェースを備えた\n"
+"強力なプロセス管理ユーティリティ。"
+
+msgid ""
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"Licensed under the MIT License"
+msgstr ""
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"MITライセンスの下でライセンスされています"
+
+msgid "PJPS - A powerful process viewer with TUI and GUI interfaces"
+msgstr "PJPS - TUIとGUIインターフェースを備えた強力なプロセスビューアー"
+
+msgid "Copyright (c) 2026 Paige Julianne Sullivan - MIT License"
+msgstr "Copyright (c) 2026 Paige Julianne Sullivan - MITライセンス"
+
+msgid "Launch terminal user interface (default)"
+msgstr "ターミナルユーザーインターフェースを起動（デフォルト）"
+
+msgid "Launch graphical user interface"
+msgstr "グラフィカルユーザーインターフェースを起動"
+
+msgid "Disable auto-refresh (useful for debugging)"
+msgstr "自動更新を無効にする（デバッグに便利）"
+
+#, python-brace-format
+msgid "Error: Could not import TUI module: {error}"
+msgstr "エラー: TUIモジュールをインポートできません: {error}"
+
+msgid "Make sure urwid is installed: pip install urwid"
+msgstr "urwidがインストールされていることを確認: pip install urwid"
+
+#, python-brace-format
+msgid "Error launching TUI: {error}"
+msgstr "TUIの起動エラー: {error}"
+
+#, python-brace-format
+msgid "Error: Could not import GUI module: {error}"
+msgstr "エラー: GUIモジュールをインポートできません: {error}"
+
+msgid "Make sure tkinter is available."
+msgstr "tkinterが利用可能であることを確認してください。"
+
+#, python-brace-format
+msgid "Error launching GUI: {error}"
+msgstr "GUIの起動エラー: {error}"
+
+msgid "NAME"
+msgstr "名前"
+
+msgid "USER"
+msgstr "ユーザー"
+
+msgid "CPU%"
+msgstr "CPU%"
+
+msgid "MEM%"
+msgstr "メモリ%"
+
+msgid "STATUS"
+msgstr "状態"
+
+msgid "STARTED"
+msgstr "開始"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Filter"
+msgstr "フィルター"
+
+msgid "Sort"
+msgstr "並べ替え"
+
+msgid "Tree+-"
+msgstr "ツリー+-"
+
+msgid "Pattern: "
+msgstr "パターン: "
+
+msgid "Use Regex"
+msgstr "正規表現を使用"
+
+msgid "Search / Filter"
+msgstr "検索/フィルター"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Process ID"
+msgstr "プロセスID"
+
+msgid "Descending order"
+msgstr "降順"
+
+#, python-brace-format
+msgid "Send signal to: {name} (PID {pid})"
+msgstr "シグナル送信先: {name}（PID {pid}）"
+
+msgid "Send Signal"
+msgstr "シグナルを送信"
+
+msgid "Send"
+msgstr "送信"
+
+#, python-brace-format
+msgid "Sending {sig_name} to "
+msgstr "{sig_name} を送信中 "
+
+msgid "owned by "
+msgstr "所有者 "
+
+msgid "requires elevated privileges."
+msgstr "昇格された権限が必要です。"
+
+msgid "Password: "
+msgstr "パスワード: "
+
+#, python-brace-format
+msgid "Process Details - {name} (PID {pid})"
+msgstr "プロセス詳細 - {name}（PID {pid}）"
+
+msgid ""
+"\n"
+"PJPS - Process Viewer on Steroids\n"
+"\n"
+"KEYBOARD SHORTCUTS:\n"
+"  F1, h, ?     Show this help\n"
+"  F2, d        Show process details\n"
+"  F3, /        Search/filter processes\n"
+"  F4           Toggle regex filter\n"
+"  F5, r        Refresh process list\n"
+"  F6, s        Sort by column\n"
+"  F7, k        Kill process (SIGKILL)\n"
+"  F8, K        Send signal to process\n"
+"  F9, +/-      Expand/collapse all\n"
+"  F10, q       Quit\n"
+"  \n"
+"  Enter/Space  Toggle tree expand/collapse\n"
+"  Arrow keys   Navigate\n"
+"  Page Up/Down Scroll page\n"
+"  Home/End     Go to first/last\n"
+"\n"
+"MOUSE:\n"
+"  Click [+]/[-] to expand/collapse\n"
+"  Click process to select\n"
+"\n"
+"SORTING:\n"
+"  1  Sort by CPU\n"
+"  2  Sort by Memory\n"
+"  3  Sort by PID\n"
+"  4  Sort by Name\n"
+"  5  Sort by User\n"
+"  6  Sort by Start Time\n"
+"\n"
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"Licensed under the MIT License\n"
+msgstr ""
+"\n"
+"PJPS - 強力なプロセスビューアー\n"
+"\n"
+"キーボードショートカット:\n"
+"  F1, h, ?     このヘルプを表示\n"
+"  F2, d        プロセス詳細を表示\n"
+"  F3, /        プロセスを検索/フィルター\n"
+"  F4           正規表現フィルターを切り替え\n"
+"  F5, r        プロセスリストを更新\n"
+"  F6, s        列で並べ替え\n"
+"  F7, k        プロセスを強制終了（SIGKILL）\n"
+"  F8, K        プロセスにシグナルを送信\n"
+"  F9, +/-      すべて展開/折りたたむ\n"
+"  F10, q       終了\n"
+"  \n"
+"  Enter/Space  ツリーの展開/折りたたみを切り替え\n"
+"  矢印キー     ナビゲート\n"
+"  Page Up/Down ページをスクロール\n"
+"  Home/End     最初/最後に移動\n"
+"\n"
+"マウス:\n"
+"  [+]/[-] をクリックして展開/折りたたむ\n"
+"  プロセスをクリックして選択\n"
+"\n"
+"並べ替え:\n"
+"  1  CPUで並べ替え\n"
+"  2  メモリで並べ替え\n"
+"  3  PIDで並べ替え\n"
+"  4  名前で並べ替え\n"
+"  5  ユーザーで並べ替え\n"
+"  6  開始時刻で並べ替え\n"
+"\n"
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"MITライセンスの下でライセンスされています\n"
+
+#, python-brace-format
+msgid "Selected: {name} (PID {pid})"
+msgstr "選択済み: {name}（PID {pid}）"

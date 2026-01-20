@@ -1,0 +1,543 @@
+# Dutch translation for PJPS
+# Copyright (C) 2026 Paige Julianne Sullivan
+# This file is distributed under the same license as the pjps package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pjps 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/paigejulianne/pjps/issues\n"
+"POT-Creation-Date: 2026-01-20 09:54-0500\n"
+"PO-Revision-Date: 2026-01-20 10:00-0500\n"
+"Last-Translator: PJPS Team\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Hangup"
+msgstr "Ophangen"
+
+msgid "Interrupt"
+msgstr "Onderbreken"
+
+msgid "Quit"
+msgstr "Afsluiten"
+
+msgid "Illegal instruction"
+msgstr "Ongeldige instructie"
+
+msgid "Trace/breakpoint trap"
+msgstr "Trace/breekpunt val"
+
+msgid "Aborted"
+msgstr "Afgebroken"
+
+msgid "Bus error"
+msgstr "Busfout"
+
+msgid "Floating point exception"
+msgstr "Drijvende komma-uitzondering"
+
+msgid "Killed"
+msgstr "Gedood"
+
+msgid "User defined signal 1"
+msgstr "Gebruikerssignaal 1"
+
+msgid "Segmentation fault"
+msgstr "Segmentatiefout"
+
+msgid "User defined signal 2"
+msgstr "Gebruikerssignaal 2"
+
+msgid "Broken pipe"
+msgstr "Gebroken pijp"
+
+msgid "Alarm clock"
+msgstr "Alarm"
+
+msgid "Terminated"
+msgstr "Beëindigd"
+
+msgid "Stack fault"
+msgstr "Stapelfout"
+
+msgid "Child exited"
+msgstr "Kindproces beëindigd"
+
+msgid "Continued"
+msgstr "Hervat"
+
+msgid "Stopped (signal)"
+msgstr "Gestopt (signaal)"
+
+msgid "Stopped"
+msgstr "Gestopt"
+
+msgid "Stopped (tty input)"
+msgstr "Gestopt (tty-invoer)"
+
+msgid "Stopped (tty output)"
+msgstr "Gestopt (tty-uitvoer)"
+
+msgid "Urgent I/O condition"
+msgstr "Dringende I/O-conditie"
+
+msgid "CPU time limit exceeded"
+msgstr "CPU-tijdslimiet overschreden"
+
+msgid "File size limit exceeded"
+msgstr "Bestandsgrootte limiet overschreden"
+
+msgid "Virtual timer expired"
+msgstr "Virtuele timer verlopen"
+
+msgid "Profiling timer expired"
+msgstr "Profileertimer verlopen"
+
+msgid "Window changed"
+msgstr "Venster gewijzigd"
+
+msgid "I/O possible"
+msgstr "I/O mogelijk"
+
+msgid "Power failure"
+msgstr "Stroomstoring"
+
+msgid "Bad system call"
+msgstr "Ongeldige systeemaanroep"
+
+msgid "N/A"
+msgstr "N.v.t."
+
+#, python-brace-format
+msgid "Invalid signal number: {sig}"
+msgstr "Ongeldig signaalnummer: {sig}"
+
+#, python-brace-format
+msgid "Sent {sig_name} to PID {pid}"
+msgstr "{sig_name} verzonden naar PID {pid}"
+
+msgid "Requires elevated privileges"
+msgstr "Vereist verhoogde rechten"
+
+#, python-brace-format
+msgid "Sent {sig_name} to PID {pid} (via sudo)"
+msgstr "{sig_name} verzonden naar PID {pid} (via sudo)"
+
+msgid "Incorrect password"
+msgstr "Onjuist wachtwoord"
+
+#, python-brace-format
+msgid "Failed: {error}"
+msgstr "Mislukt: {error}"
+
+#, python-brace-format
+msgid "Process {pid} no longer exists"
+msgstr "Proces {pid} bestaat niet meer"
+
+msgid "Permission denied"
+msgstr "Toegang geweigerd"
+
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "Fout: {error}"
+
+msgid "PID"
+msgstr "PID"
+
+msgid "Parent PID"
+msgstr "Ouder-PID"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Command"
+msgstr "Commando"
+
+msgid "User"
+msgstr "Gebruiker"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "CPU %"
+msgstr "CPU %"
+
+msgid "Memory %"
+msgstr "Geheugen %"
+
+msgid "Memory RSS"
+msgstr "Geheugen RSS"
+
+msgid "Memory VMS"
+msgstr "Geheugen VMS"
+
+msgid "Threads"
+msgstr "Threads"
+
+msgid "Nice"
+msgstr "Nice"
+
+msgid "Started"
+msgstr "Gestart"
+
+msgid "Working Dir"
+msgstr "Werkmap"
+
+msgid "Read Bytes"
+msgstr "Gelezen bytes"
+
+msgid "Write Bytes"
+msgstr "Geschreven bytes"
+
+msgid "Open FDs"
+msgstr "Open FD's"
+
+msgid "Connections"
+msgstr "Verbindingen"
+
+msgid "Error"
+msgstr "Fout"
+
+msgid "Process no longer exists"
+msgstr "Proces bestaat niet meer"
+
+msgid "Password:"
+msgstr "Wachtwoord:"
+
+#, python-brace-format
+msgid "Send Signal to {name} (PID {pid})"
+msgstr "Signaal verzenden naar {name} (PID {pid})"
+
+msgid "Select signal to send:"
+msgstr "Selecteer te verzenden signaal:"
+
+#, python-brace-format
+msgid "Details - {name} (PID {pid})"
+msgstr "Details - {name} (PID {pid})"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Filter:"
+msgstr "Filter:"
+
+msgid "Regex"
+msgstr "Regex"
+
+msgid "Clear"
+msgstr "Wissen"
+
+msgid "Process Name"
+msgstr "Procesnaam"
+
+msgid "Mem %"
+msgstr "Geh %"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Send Signal..."
+msgstr "Signaal verzenden..."
+
+msgid "Terminate (SIGTERM)"
+msgstr "Beëindigen (SIGTERM)"
+
+msgid "Kill (SIGKILL)"
+msgstr "Doden (SIGKILL)"
+
+msgid "Expand All"
+msgstr "Alles uitvouwen"
+
+msgid "Collapse All"
+msgstr "Alles invouwen"
+
+#, python-brace-format
+msgid ""
+"Sending {sig_name} to {name} (PID {pid})\n"
+"owned by {user} requires elevated privileges."
+msgstr ""
+"Verzenden van {sig_name} naar {name} (PID {pid})\n"
+"eigendom van {user} vereist verhoogde rechten."
+
+msgid "Authentication Required"
+msgstr "Authenticatie vereist"
+
+msgid "Success"
+msgstr "Succes"
+
+#, python-brace-format
+msgid "Processes: {shown}/{total}"
+msgstr "Processen: {shown}/{total}"
+
+msgid "regex"
+msgstr "regex"
+
+msgid "simple"
+msgstr "eenvoudig"
+
+#, python-brace-format
+msgid "Filter ({mode}): {pattern}"
+msgstr "Filter ({mode}): {pattern}"
+
+msgid "PJPS - Process Viewer"
+msgstr "PJPS - Procesweergave"
+
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+msgid "Signal"
+msgstr "Signaal"
+
+msgid "Terminate"
+msgstr "Beëindigen"
+
+msgid "Kill"
+msgstr "Doden"
+
+msgid "File"
+msgstr "Bestand"
+
+msgid "View"
+msgstr "Weergave"
+
+msgid "Sort By"
+msgstr "Sorteren op"
+
+msgid "CPU Usage"
+msgstr "CPU-gebruik"
+
+msgid "Memory Usage"
+msgstr "Geheugengebruik"
+
+msgid "Start Time"
+msgstr "Starttijd"
+
+msgid "Process"
+msgstr "Proces"
+
+msgid "Help"
+msgstr "Help"
+
+msgid "About"
+msgstr "Over"
+
+msgid "Refreshed"
+msgstr "Vernieuwd"
+
+msgid "About PJPS"
+msgstr "Over PJPS"
+
+msgid "PJPS - Process Viewer on Steroids"
+msgstr "PJPS - Krachtige procesweergave"
+
+#, python-brace-format
+msgid "Version {version}"
+msgstr "Versie {version}"
+
+msgid ""
+"A powerful process management utility\n"
+"with TUI and GUI interfaces."
+msgstr ""
+"Een krachtig procesbeheer hulpprogramma\n"
+"met TUI- en GUI-interfaces."
+
+msgid ""
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"Licensed under the MIT License"
+msgstr ""
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"Gelicenseerd onder de MIT-licentie"
+
+msgid "PJPS - A powerful process viewer with TUI and GUI interfaces"
+msgstr "PJPS - Een krachtige procesweergave met TUI- en GUI-interfaces"
+
+msgid "Copyright (c) 2026 Paige Julianne Sullivan - MIT License"
+msgstr "Copyright (c) 2026 Paige Julianne Sullivan - MIT-licentie"
+
+msgid "Launch terminal user interface (default)"
+msgstr "Terminal-interface starten (standaard)"
+
+msgid "Launch graphical user interface"
+msgstr "Grafische interface starten"
+
+msgid "Disable auto-refresh (useful for debugging)"
+msgstr "Automatisch vernieuwen uitschakelen (handig voor debuggen)"
+
+#, python-brace-format
+msgid "Error: Could not import TUI module: {error}"
+msgstr "Fout: Kon TUI-module niet importeren: {error}"
+
+msgid "Make sure urwid is installed: pip install urwid"
+msgstr "Zorg dat urwid is geïnstalleerd: pip install urwid"
+
+#, python-brace-format
+msgid "Error launching TUI: {error}"
+msgstr "Fout bij starten TUI: {error}"
+
+#, python-brace-format
+msgid "Error: Could not import GUI module: {error}"
+msgstr "Fout: Kon GUI-module niet importeren: {error}"
+
+msgid "Make sure tkinter is available."
+msgstr "Zorg dat tkinter beschikbaar is."
+
+#, python-brace-format
+msgid "Error launching GUI: {error}"
+msgstr "Fout bij starten GUI: {error}"
+
+msgid "NAME"
+msgstr "NAAM"
+
+msgid "USER"
+msgstr "GEBRUIKER"
+
+msgid "CPU%"
+msgstr "CPU%"
+
+msgid "MEM%"
+msgstr "GEH%"
+
+msgid "STATUS"
+msgstr "STATUS"
+
+msgid "STARTED"
+msgstr "GESTART"
+
+msgid "Search"
+msgstr "Zoeken"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Sort"
+msgstr "Sorteren"
+
+msgid "Tree+-"
+msgstr "Boom+-"
+
+msgid "Pattern: "
+msgstr "Patroon: "
+
+msgid "Use Regex"
+msgstr "Gebruik Regex"
+
+msgid "Search / Filter"
+msgstr "Zoeken / Filteren"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Process ID"
+msgstr "Proces-ID"
+
+msgid "Descending order"
+msgstr "Aflopende volgorde"
+
+#, python-brace-format
+msgid "Send signal to: {name} (PID {pid})"
+msgstr "Signaal verzenden naar: {name} (PID {pid})"
+
+msgid "Send Signal"
+msgstr "Signaal verzenden"
+
+msgid "Send"
+msgstr "Verzenden"
+
+#, python-brace-format
+msgid "Sending {sig_name} to "
+msgstr "Verzenden {sig_name} naar "
+
+msgid "owned by "
+msgstr "eigendom van "
+
+msgid "requires elevated privileges."
+msgstr "vereist verhoogde rechten."
+
+msgid "Password: "
+msgstr "Wachtwoord: "
+
+#, python-brace-format
+msgid "Process Details - {name} (PID {pid})"
+msgstr "Procesdetails - {name} (PID {pid})"
+
+msgid ""
+"\n"
+"PJPS - Process Viewer on Steroids\n"
+"\n"
+"KEYBOARD SHORTCUTS:\n"
+"  F1, h, ?     Show this help\n"
+"  F2, d        Show process details\n"
+"  F3, /        Search/filter processes\n"
+"  F4           Toggle regex filter\n"
+"  F5, r        Refresh process list\n"
+"  F6, s        Sort by column\n"
+"  F7, k        Kill process (SIGKILL)\n"
+"  F8, K        Send signal to process\n"
+"  F9, +/-      Expand/collapse all\n"
+"  F10, q       Quit\n"
+"  \n"
+"  Enter/Space  Toggle tree expand/collapse\n"
+"  Arrow keys   Navigate\n"
+"  Page Up/Down Scroll page\n"
+"  Home/End     Go to first/last\n"
+"\n"
+"MOUSE:\n"
+"  Click [+]/[-] to expand/collapse\n"
+"  Click process to select\n"
+"\n"
+"SORTING:\n"
+"  1  Sort by CPU\n"
+"  2  Sort by Memory\n"
+"  3  Sort by PID\n"
+"  4  Sort by Name\n"
+"  5  Sort by User\n"
+"  6  Sort by Start Time\n"
+"\n"
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"Licensed under the MIT License\n"
+msgstr ""
+"\n"
+"PJPS - Krachtige procesweergave\n"
+"\n"
+"SNELTOETSEN:\n"
+"  F1, h, ?     Toon deze help\n"
+"  F2, d        Toon procesdetails\n"
+"  F3, /        Zoek/filter processen\n"
+"  F4           Schakel regex-filter\n"
+"  F5, r        Vernieuw proceslijst\n"
+"  F6, s        Sorteer op kolom\n"
+"  F7, k        Dood proces (SIGKILL)\n"
+"  F8, K        Stuur signaal naar proces\n"
+"  F9, +/-      Alles uit-/invouwen\n"
+"  F10, q       Afsluiten\n"
+"  \n"
+"  Enter/Spatie Boom uit-/invouwen\n"
+"  Pijltjes     Navigeren\n"
+"  PgUp/PgDown  Pagina scrollen\n"
+"  Home/End     Naar eerste/laatste\n"
+"\n"
+"MUIS:\n"
+"  Klik [+]/[-] om uit-/in te vouwen\n"
+"  Klik proces om te selecteren\n"
+"\n"
+"SORTEREN:\n"
+"  1  Sorteer op CPU\n"
+"  2  Sorteer op Geheugen\n"
+"  3  Sorteer op PID\n"
+"  4  Sorteer op Naam\n"
+"  5  Sorteer op Gebruiker\n"
+"  6  Sorteer op Starttijd\n"
+"\n"
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"Gelicenseerd onder de MIT-licentie\n"
+
+#, python-brace-format
+msgid "Selected: {name} (PID {pid})"
+msgstr "Geselecteerd: {name} (PID {pid})"

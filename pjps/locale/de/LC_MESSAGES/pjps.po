@@ -1,0 +1,543 @@
+# German translation for PJPS
+# Copyright (C) 2026 Paige Julianne Sullivan
+# This file is distributed under the same license as the pjps package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pjps 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/paigejulianne/pjps/issues\n"
+"POT-Creation-Date: 2026-01-20 09:54-0500\n"
+"PO-Revision-Date: 2026-01-20 10:00-0500\n"
+"Last-Translator: PJPS Team\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Hangup"
+msgstr "Auflegen"
+
+msgid "Interrupt"
+msgstr "Unterbrechen"
+
+msgid "Quit"
+msgstr "Beenden"
+
+msgid "Illegal instruction"
+msgstr "Ungültige Anweisung"
+
+msgid "Trace/breakpoint trap"
+msgstr "Trace/Haltepunkt-Falle"
+
+msgid "Aborted"
+msgstr "Abgebrochen"
+
+msgid "Bus error"
+msgstr "Busfehler"
+
+msgid "Floating point exception"
+msgstr "Gleitkomma-Ausnahme"
+
+msgid "Killed"
+msgstr "Beendet"
+
+msgid "User defined signal 1"
+msgstr "Benutzerdefiniertes Signal 1"
+
+msgid "Segmentation fault"
+msgstr "Speicherzugriffsfehler"
+
+msgid "User defined signal 2"
+msgstr "Benutzerdefiniertes Signal 2"
+
+msgid "Broken pipe"
+msgstr "Defekte Pipe"
+
+msgid "Alarm clock"
+msgstr "Wecker"
+
+msgid "Terminated"
+msgstr "Beendet"
+
+msgid "Stack fault"
+msgstr "Stapelfehler"
+
+msgid "Child exited"
+msgstr "Kindprozess beendet"
+
+msgid "Continued"
+msgstr "Fortgesetzt"
+
+msgid "Stopped (signal)"
+msgstr "Angehalten (Signal)"
+
+msgid "Stopped"
+msgstr "Angehalten"
+
+msgid "Stopped (tty input)"
+msgstr "Angehalten (TTY-Eingabe)"
+
+msgid "Stopped (tty output)"
+msgstr "Angehalten (TTY-Ausgabe)"
+
+msgid "Urgent I/O condition"
+msgstr "Dringende E/A-Bedingung"
+
+msgid "CPU time limit exceeded"
+msgstr "CPU-Zeitlimit überschritten"
+
+msgid "File size limit exceeded"
+msgstr "Dateigrößenlimit überschritten"
+
+msgid "Virtual timer expired"
+msgstr "Virtueller Timer abgelaufen"
+
+msgid "Profiling timer expired"
+msgstr "Profiling-Timer abgelaufen"
+
+msgid "Window changed"
+msgstr "Fenster geändert"
+
+msgid "I/O possible"
+msgstr "E/A möglich"
+
+msgid "Power failure"
+msgstr "Stromausfall"
+
+msgid "Bad system call"
+msgstr "Ungültiger Systemaufruf"
+
+msgid "N/A"
+msgstr "N/V"
+
+#, python-brace-format
+msgid "Invalid signal number: {sig}"
+msgstr "Ungültige Signalnummer: {sig}"
+
+#, python-brace-format
+msgid "Sent {sig_name} to PID {pid}"
+msgstr "{sig_name} an PID {pid} gesendet"
+
+msgid "Requires elevated privileges"
+msgstr "Erfordert erhöhte Rechte"
+
+#, python-brace-format
+msgid "Sent {sig_name} to PID {pid} (via sudo)"
+msgstr "{sig_name} an PID {pid} gesendet (via sudo)"
+
+msgid "Incorrect password"
+msgstr "Falsches Passwort"
+
+#, python-brace-format
+msgid "Failed: {error}"
+msgstr "Fehlgeschlagen: {error}"
+
+#, python-brace-format
+msgid "Process {pid} no longer exists"
+msgstr "Prozess {pid} existiert nicht mehr"
+
+msgid "Permission denied"
+msgstr "Zugriff verweigert"
+
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "Fehler: {error}"
+
+msgid "PID"
+msgstr "PID"
+
+msgid "Parent PID"
+msgstr "Eltern-PID"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Command"
+msgstr "Befehl"
+
+msgid "User"
+msgstr "Benutzer"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "CPU %"
+msgstr "CPU %"
+
+msgid "Memory %"
+msgstr "Speicher %"
+
+msgid "Memory RSS"
+msgstr "Speicher RSS"
+
+msgid "Memory VMS"
+msgstr "Speicher VMS"
+
+msgid "Threads"
+msgstr "Threads"
+
+msgid "Nice"
+msgstr "Nice"
+
+msgid "Started"
+msgstr "Gestartet"
+
+msgid "Working Dir"
+msgstr "Arbeitsverzeichnis"
+
+msgid "Read Bytes"
+msgstr "Gelesene Bytes"
+
+msgid "Write Bytes"
+msgstr "Geschriebene Bytes"
+
+msgid "Open FDs"
+msgstr "Offene FDs"
+
+msgid "Connections"
+msgstr "Verbindungen"
+
+msgid "Error"
+msgstr "Fehler"
+
+msgid "Process no longer exists"
+msgstr "Prozess existiert nicht mehr"
+
+msgid "Password:"
+msgstr "Passwort:"
+
+#, python-brace-format
+msgid "Send Signal to {name} (PID {pid})"
+msgstr "Signal an {name} (PID {pid}) senden"
+
+msgid "Select signal to send:"
+msgstr "Signal zum Senden auswählen:"
+
+#, python-brace-format
+msgid "Details - {name} (PID {pid})"
+msgstr "Details - {name} (PID {pid})"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Filter:"
+msgstr "Filter:"
+
+msgid "Regex"
+msgstr "Regex"
+
+msgid "Clear"
+msgstr "Löschen"
+
+msgid "Process Name"
+msgstr "Prozessname"
+
+msgid "Mem %"
+msgstr "Spch %"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Send Signal..."
+msgstr "Signal senden..."
+
+msgid "Terminate (SIGTERM)"
+msgstr "Beenden (SIGTERM)"
+
+msgid "Kill (SIGKILL)"
+msgstr "Abschießen (SIGKILL)"
+
+msgid "Expand All"
+msgstr "Alle erweitern"
+
+msgid "Collapse All"
+msgstr "Alle reduzieren"
+
+#, python-brace-format
+msgid ""
+"Sending {sig_name} to {name} (PID {pid})\n"
+"owned by {user} requires elevated privileges."
+msgstr ""
+"Das Senden von {sig_name} an {name} (PID {pid})\n"
+"im Besitz von {user} erfordert erhöhte Rechte."
+
+msgid "Authentication Required"
+msgstr "Authentifizierung erforderlich"
+
+msgid "Success"
+msgstr "Erfolg"
+
+#, python-brace-format
+msgid "Processes: {shown}/{total}"
+msgstr "Prozesse: {shown}/{total}"
+
+msgid "regex"
+msgstr "Regex"
+
+msgid "simple"
+msgstr "einfach"
+
+#, python-brace-format
+msgid "Filter ({mode}): {pattern}"
+msgstr "Filter ({mode}): {pattern}"
+
+msgid "PJPS - Process Viewer"
+msgstr "PJPS - Prozessbetrachter"
+
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+msgid "Signal"
+msgstr "Signal"
+
+msgid "Terminate"
+msgstr "Beenden"
+
+msgid "Kill"
+msgstr "Abschießen"
+
+msgid "File"
+msgstr "Datei"
+
+msgid "View"
+msgstr "Ansicht"
+
+msgid "Sort By"
+msgstr "Sortieren nach"
+
+msgid "CPU Usage"
+msgstr "CPU-Nutzung"
+
+msgid "Memory Usage"
+msgstr "Speichernutzung"
+
+msgid "Start Time"
+msgstr "Startzeit"
+
+msgid "Process"
+msgstr "Prozess"
+
+msgid "Help"
+msgstr "Hilfe"
+
+msgid "About"
+msgstr "Über"
+
+msgid "Refreshed"
+msgstr "Aktualisiert"
+
+msgid "About PJPS"
+msgstr "Über PJPS"
+
+msgid "PJPS - Process Viewer on Steroids"
+msgstr "PJPS - Prozessbetrachter auf Steroiden"
+
+#, python-brace-format
+msgid "Version {version}"
+msgstr "Version {version}"
+
+msgid ""
+"A powerful process management utility\n"
+"with TUI and GUI interfaces."
+msgstr ""
+"Ein leistungsstarkes Prozessverwaltungsprogramm\n"
+"mit TUI- und GUI-Schnittstellen."
+
+msgid ""
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"Licensed under the MIT License"
+msgstr ""
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"Lizenziert unter der MIT-Lizenz"
+
+msgid "PJPS - A powerful process viewer with TUI and GUI interfaces"
+msgstr "PJPS - Ein leistungsstarker Prozessbetrachter mit TUI- und GUI-Schnittstellen"
+
+msgid "Copyright (c) 2026 Paige Julianne Sullivan - MIT License"
+msgstr "Copyright (c) 2026 Paige Julianne Sullivan - MIT-Lizenz"
+
+msgid "Launch terminal user interface (default)"
+msgstr "Terminal-Benutzeroberfläche starten (Standard)"
+
+msgid "Launch graphical user interface"
+msgstr "Grafische Benutzeroberfläche starten"
+
+msgid "Disable auto-refresh (useful for debugging)"
+msgstr "Automatische Aktualisierung deaktivieren (nützlich zum Debuggen)"
+
+#, python-brace-format
+msgid "Error: Could not import TUI module: {error}"
+msgstr "Fehler: TUI-Modul konnte nicht importiert werden: {error}"
+
+msgid "Make sure urwid is installed: pip install urwid"
+msgstr "Stellen Sie sicher, dass urwid installiert ist: pip install urwid"
+
+#, python-brace-format
+msgid "Error launching TUI: {error}"
+msgstr "Fehler beim Starten der TUI: {error}"
+
+#, python-brace-format
+msgid "Error: Could not import GUI module: {error}"
+msgstr "Fehler: GUI-Modul konnte nicht importiert werden: {error}"
+
+msgid "Make sure tkinter is available."
+msgstr "Stellen Sie sicher, dass tkinter verfügbar ist."
+
+#, python-brace-format
+msgid "Error launching GUI: {error}"
+msgstr "Fehler beim Starten der GUI: {error}"
+
+msgid "NAME"
+msgstr "NAME"
+
+msgid "USER"
+msgstr "BENUTZER"
+
+msgid "CPU%"
+msgstr "CPU%"
+
+msgid "MEM%"
+msgstr "SPCH%"
+
+msgid "STATUS"
+msgstr "STATUS"
+
+msgid "STARTED"
+msgstr "GESTARTET"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Sort"
+msgstr "Sortieren"
+
+msgid "Tree+-"
+msgstr "Baum+-"
+
+msgid "Pattern: "
+msgstr "Muster: "
+
+msgid "Use Regex"
+msgstr "Regex verwenden"
+
+msgid "Search / Filter"
+msgstr "Suchen / Filtern"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Process ID"
+msgstr "Prozess-ID"
+
+msgid "Descending order"
+msgstr "Absteigende Reihenfolge"
+
+#, python-brace-format
+msgid "Send signal to: {name} (PID {pid})"
+msgstr "Signal senden an: {name} (PID {pid})"
+
+msgid "Send Signal"
+msgstr "Signal senden"
+
+msgid "Send"
+msgstr "Senden"
+
+#, python-brace-format
+msgid "Sending {sig_name} to "
+msgstr "Sende {sig_name} an "
+
+msgid "owned by "
+msgstr "im Besitz von "
+
+msgid "requires elevated privileges."
+msgstr "erfordert erhöhte Rechte."
+
+msgid "Password: "
+msgstr "Passwort: "
+
+#, python-brace-format
+msgid "Process Details - {name} (PID {pid})"
+msgstr "Prozessdetails - {name} (PID {pid})"
+
+msgid ""
+"\n"
+"PJPS - Process Viewer on Steroids\n"
+"\n"
+"KEYBOARD SHORTCUTS:\n"
+"  F1, h, ?     Show this help\n"
+"  F2, d        Show process details\n"
+"  F3, /        Search/filter processes\n"
+"  F4           Toggle regex filter\n"
+"  F5, r        Refresh process list\n"
+"  F6, s        Sort by column\n"
+"  F7, k        Kill process (SIGKILL)\n"
+"  F8, K        Send signal to process\n"
+"  F9, +/-      Expand/collapse all\n"
+"  F10, q       Quit\n"
+"  \n"
+"  Enter/Space  Toggle tree expand/collapse\n"
+"  Arrow keys   Navigate\n"
+"  Page Up/Down Scroll page\n"
+"  Home/End     Go to first/last\n"
+"\n"
+"MOUSE:\n"
+"  Click [+]/[-] to expand/collapse\n"
+"  Click process to select\n"
+"\n"
+"SORTING:\n"
+"  1  Sort by CPU\n"
+"  2  Sort by Memory\n"
+"  3  Sort by PID\n"
+"  4  Sort by Name\n"
+"  5  Sort by User\n"
+"  6  Sort by Start Time\n"
+"\n"
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"Licensed under the MIT License\n"
+msgstr ""
+"\n"
+"PJPS - Prozessbetrachter auf Steroiden\n"
+"\n"
+"TASTENKOMBINATIONEN:\n"
+"  F1, h, ?     Diese Hilfe anzeigen\n"
+"  F2, d        Prozessdetails anzeigen\n"
+"  F3, /        Prozesse suchen/filtern\n"
+"  F4           Regex-Filter umschalten\n"
+"  F5, r        Prozessliste aktualisieren\n"
+"  F6, s        Nach Spalte sortieren\n"
+"  F7, k        Prozess beenden (SIGKILL)\n"
+"  F8, K        Signal an Prozess senden\n"
+"  F9, +/-      Alle erweitern/reduzieren\n"
+"  F10, q       Beenden\n"
+"  \n"
+"  Enter/Leer   Baum erweitern/reduzieren\n"
+"  Pfeiltasten  Navigieren\n"
+"  Bild auf/ab  Seite scrollen\n"
+"  Pos1/Ende    Zum Ersten/Letzten\n"
+"\n"
+"MAUS:\n"
+"  Klick [+]/[-] zum Erweitern/Reduzieren\n"
+"  Klick auf Prozess zum Auswählen\n"
+"\n"
+"SORTIERUNG:\n"
+"  1  Nach CPU sortieren\n"
+"  2  Nach Speicher sortieren\n"
+"  3  Nach PID sortieren\n"
+"  4  Nach Name sortieren\n"
+"  5  Nach Benutzer sortieren\n"
+"  6  Nach Startzeit sortieren\n"
+"\n"
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"Lizenziert unter der MIT-Lizenz\n"
+
+#, python-brace-format
+msgid "Selected: {name} (PID {pid})"
+msgstr "Ausgewählt: {name} (PID {pid})"

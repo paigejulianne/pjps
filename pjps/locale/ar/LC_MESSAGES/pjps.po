@@ -1,0 +1,471 @@
+# Arabic translation for PJPS
+# Copyright (C) 2026 Paige Julianne Sullivan
+# This file is distributed under the same license as the pjps package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pjps 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/paigejulianne/pjps/issues\n"
+"POT-Creation-Date: 2026-01-20 09:54-0500\n"
+"PO-Revision-Date: 2026-01-20 10:00-0500\n"
+"Last-Translator: PJPS Team\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Hangup"
+msgstr "قطع الاتصال"
+
+msgid "Interrupt"
+msgstr "مقاطعة"
+
+msgid "Quit"
+msgstr "خروج"
+
+msgid "Illegal instruction"
+msgstr "تعليمة غير صالحة"
+
+msgid "Trace/breakpoint trap"
+msgstr "مصيدة تتبع"
+
+msgid "Aborted"
+msgstr "تم الإلغاء"
+
+msgid "Bus error"
+msgstr "خطأ الناقل"
+
+msgid "Floating point exception"
+msgstr "استثناء النقطة العائمة"
+
+msgid "Killed"
+msgstr "تم الإنهاء"
+
+msgid "User defined signal 1"
+msgstr "إشارة المستخدم 1"
+
+msgid "Segmentation fault"
+msgstr "خطأ التجزئة"
+
+msgid "User defined signal 2"
+msgstr "إشارة المستخدم 2"
+
+msgid "Broken pipe"
+msgstr "أنبوب مكسور"
+
+msgid "Alarm clock"
+msgstr "المنبه"
+
+msgid "Terminated"
+msgstr "منتهي"
+
+msgid "Stack fault"
+msgstr "خطأ المكدس"
+
+msgid "Child exited"
+msgstr "انتهت العملية الفرعية"
+
+msgid "Continued"
+msgstr "استمرار"
+
+msgid "Stopped (signal)"
+msgstr "متوقف (إشارة)"
+
+msgid "Stopped"
+msgstr "متوقف"
+
+msgid "Stopped (tty input)"
+msgstr "متوقف (إدخال tty)"
+
+msgid "Stopped (tty output)"
+msgstr "متوقف (إخراج tty)"
+
+msgid "Urgent I/O condition"
+msgstr "حالة إدخال/إخراج عاجلة"
+
+msgid "CPU time limit exceeded"
+msgstr "تجاوز حد وقت المعالج"
+
+msgid "File size limit exceeded"
+msgstr "تجاوز حد حجم الملف"
+
+msgid "Virtual timer expired"
+msgstr "انتهى المؤقت الافتراضي"
+
+msgid "Profiling timer expired"
+msgstr "انتهى مؤقت التنميط"
+
+msgid "Window changed"
+msgstr "تغيرت النافذة"
+
+msgid "I/O possible"
+msgstr "إدخال/إخراج ممكن"
+
+msgid "Power failure"
+msgstr "انقطاع الطاقة"
+
+msgid "Bad system call"
+msgstr "استدعاء نظام غير صالح"
+
+msgid "N/A"
+msgstr "غ/م"
+
+#, python-brace-format
+msgid "Invalid signal number: {sig}"
+msgstr "رقم إشارة غير صالح: {sig}"
+
+#, python-brace-format
+msgid "Sent {sig_name} to PID {pid}"
+msgstr "تم إرسال {sig_name} إلى PID {pid}"
+
+msgid "Requires elevated privileges"
+msgstr "يتطلب صلاحيات مرتفعة"
+
+#, python-brace-format
+msgid "Sent {sig_name} to PID {pid} (via sudo)"
+msgstr "تم إرسال {sig_name} إلى PID {pid} (عبر sudo)"
+
+msgid "Incorrect password"
+msgstr "كلمة مرور غير صحيحة"
+
+#, python-brace-format
+msgid "Failed: {error}"
+msgstr "فشل: {error}"
+
+#, python-brace-format
+msgid "Process {pid} no longer exists"
+msgstr "العملية {pid} لم تعد موجودة"
+
+msgid "Permission denied"
+msgstr "تم رفض الإذن"
+
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "خطأ: {error}"
+
+msgid "PID"
+msgstr "معرف العملية"
+
+msgid "Parent PID"
+msgstr "معرف الأب"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Command"
+msgstr "الأمر"
+
+msgid "User"
+msgstr "المستخدم"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "CPU %"
+msgstr "المعالج %"
+
+msgid "Memory %"
+msgstr "الذاكرة %"
+
+msgid "Memory RSS"
+msgstr "ذاكرة RSS"
+
+msgid "Memory VMS"
+msgstr "ذاكرة VMS"
+
+msgid "Threads"
+msgstr "الخيوط"
+
+msgid "Nice"
+msgstr "الأولوية"
+
+msgid "Started"
+msgstr "بدأ"
+
+msgid "Working Dir"
+msgstr "دليل العمل"
+
+msgid "Read Bytes"
+msgstr "بايت مقروءة"
+
+msgid "Write Bytes"
+msgstr "بايت مكتوبة"
+
+msgid "Open FDs"
+msgstr "واصفات مفتوحة"
+
+msgid "Connections"
+msgstr "الاتصالات"
+
+msgid "Error"
+msgstr "خطأ"
+
+msgid "Process no longer exists"
+msgstr "العملية لم تعد موجودة"
+
+msgid "Password:"
+msgstr "كلمة المرور:"
+
+#, python-brace-format
+msgid "Send Signal to {name} (PID {pid})"
+msgstr "إرسال إشارة إلى {name} (PID {pid})"
+
+msgid "Select signal to send:"
+msgstr "اختر الإشارة للإرسال:"
+
+#, python-brace-format
+msgid "Details - {name} (PID {pid})"
+msgstr "التفاصيل - {name} (PID {pid})"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Filter:"
+msgstr "تصفية:"
+
+msgid "Regex"
+msgstr "تعبير نمطي"
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "Process Name"
+msgstr "اسم العملية"
+
+msgid "Mem %"
+msgstr "الذاكرة %"
+
+msgid "Details"
+msgstr "التفاصيل"
+
+msgid "Send Signal..."
+msgstr "إرسال إشارة..."
+
+msgid "Terminate (SIGTERM)"
+msgstr "إنهاء (SIGTERM)"
+
+msgid "Kill (SIGKILL)"
+msgstr "قتل (SIGKILL)"
+
+msgid "Expand All"
+msgstr "توسيع الكل"
+
+msgid "Collapse All"
+msgstr "طي الكل"
+
+#, python-brace-format
+msgid ""
+"Sending {sig_name} to {name} (PID {pid})\n"
+"owned by {user} requires elevated privileges."
+msgstr ""
+"إرسال {sig_name} إلى {name} (PID {pid})\n"
+"المملوك لـ {user} يتطلب صلاحيات مرتفعة."
+
+msgid "Authentication Required"
+msgstr "المصادقة مطلوبة"
+
+msgid "Success"
+msgstr "نجاح"
+
+#, python-brace-format
+msgid "Processes: {shown}/{total}"
+msgstr "العمليات: {shown}/{total}"
+
+msgid "regex"
+msgstr "تعبير نمطي"
+
+msgid "simple"
+msgstr "بسيط"
+
+#, python-brace-format
+msgid "Filter ({mode}): {pattern}"
+msgstr "تصفية ({mode}): {pattern}"
+
+msgid "PJPS - Process Viewer"
+msgstr "PJPS - عارض العمليات"
+
+msgid "Refresh"
+msgstr "تحديث"
+
+msgid "Signal"
+msgstr "إشارة"
+
+msgid "Terminate"
+msgstr "إنهاء"
+
+msgid "Kill"
+msgstr "قتل"
+
+msgid "File"
+msgstr "ملف"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "Sort By"
+msgstr "ترتيب حسب"
+
+msgid "CPU Usage"
+msgstr "استخدام المعالج"
+
+msgid "Memory Usage"
+msgstr "استخدام الذاكرة"
+
+msgid "Start Time"
+msgstr "وقت البدء"
+
+msgid "Process"
+msgstr "العملية"
+
+msgid "Help"
+msgstr "مساعدة"
+
+msgid "About"
+msgstr "حول"
+
+msgid "Refreshed"
+msgstr "تم التحديث"
+
+msgid "About PJPS"
+msgstr "حول PJPS"
+
+msgid "PJPS - Process Viewer on Steroids"
+msgstr "PJPS - عارض عمليات قوي"
+
+#, python-brace-format
+msgid "Version {version}"
+msgstr "الإصدار {version}"
+
+msgid ""
+"A powerful process management utility\n"
+"with TUI and GUI interfaces."
+msgstr ""
+"أداة قوية لإدارة العمليات\n"
+"مع واجهات TUI و GUI."
+
+msgid ""
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"Licensed under the MIT License"
+msgstr ""
+"حقوق النشر (c) 2026 Paige Julianne Sullivan\n"
+"مرخص بموجب رخصة MIT"
+
+msgid "PJPS - A powerful process viewer with TUI and GUI interfaces"
+msgstr "PJPS - عارض عمليات قوي مع واجهات TUI و GUI"
+
+msgid "Copyright (c) 2026 Paige Julianne Sullivan - MIT License"
+msgstr "حقوق النشر (c) 2026 Paige Julianne Sullivan - رخصة MIT"
+
+msgid "Launch terminal user interface (default)"
+msgstr "تشغيل واجهة الطرفية (افتراضي)"
+
+msgid "Launch graphical user interface"
+msgstr "تشغيل الواجهة الرسومية"
+
+msgid "Disable auto-refresh (useful for debugging)"
+msgstr "تعطيل التحديث التلقائي (مفيد للتصحيح)"
+
+#, python-brace-format
+msgid "Error: Could not import TUI module: {error}"
+msgstr "خطأ: تعذر استيراد وحدة TUI: {error}"
+
+msgid "Make sure urwid is installed: pip install urwid"
+msgstr "تأكد من تثبيت urwid: pip install urwid"
+
+#, python-brace-format
+msgid "Error launching TUI: {error}"
+msgstr "خطأ في تشغيل TUI: {error}"
+
+#, python-brace-format
+msgid "Error: Could not import GUI module: {error}"
+msgstr "خطأ: تعذر استيراد وحدة GUI: {error}"
+
+msgid "Make sure tkinter is available."
+msgstr "تأكد من توفر tkinter."
+
+#, python-brace-format
+msgid "Error launching GUI: {error}"
+msgstr "خطأ في تشغيل GUI: {error}"
+
+msgid "NAME"
+msgstr "الاسم"
+
+msgid "USER"
+msgstr "المستخدم"
+
+msgid "CPU%"
+msgstr "المعالج%"
+
+msgid "MEM%"
+msgstr "الذاكرة%"
+
+msgid "STATUS"
+msgstr "الحالة"
+
+msgid "STARTED"
+msgstr "البدء"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Filter"
+msgstr "تصفية"
+
+msgid "Sort"
+msgstr "ترتيب"
+
+msgid "Tree+-"
+msgstr "شجرة+-"
+
+msgid "Pattern: "
+msgstr "النمط: "
+
+msgid "Use Regex"
+msgstr "استخدم التعبير النمطي"
+
+msgid "Search / Filter"
+msgstr "بحث / تصفية"
+
+msgid "OK"
+msgstr "موافق"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Process ID"
+msgstr "معرف العملية"
+
+msgid "Descending order"
+msgstr "ترتيب تنازلي"
+
+#, python-brace-format
+msgid "Send signal to: {name} (PID {pid})"
+msgstr "إرسال إشارة إلى: {name} (PID {pid})"
+
+msgid "Send Signal"
+msgstr "إرسال إشارة"
+
+msgid "Send"
+msgstr "إرسال"
+
+#, python-brace-format
+msgid "Sending {sig_name} to "
+msgstr "جاري إرسال {sig_name} إلى "
+
+msgid "owned by "
+msgstr "مملوك لـ "
+
+msgid "requires elevated privileges."
+msgstr "يتطلب صلاحيات مرتفعة."
+
+msgid "Password: "
+msgstr "كلمة المرور: "
+
+#, python-brace-format
+msgid "Process Details - {name} (PID {pid})"
+msgstr "تفاصيل العملية - {name} (PID {pid})"
+
+#, python-brace-format
+msgid "Selected: {name} (PID {pid})"
+msgstr "محدد: {name} (PID {pid})"
