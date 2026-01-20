@@ -46,8 +46,8 @@ coverage.xml
 .hypothesis/
 .pytest_cache/
 
-# Translations
-*.mo
+# Translations - keep .mo files for distribution
+# *.mo
 *.pot
 
 # Environments
