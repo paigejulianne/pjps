@@ -8,7 +8,7 @@ Licensed under the MIT License
 """
 
 import tkinter as tk
-from tkinter import ttk, messagebox, simpledialog
+from tkinter import ttk, messagebox, simpledialog, font as tkfont
 import re
 from typing import Optional, Dict, Set
 import subprocess
@@ -170,7 +170,9 @@ class ProcessTreeView(ttk.Frame):
         
         # Configure style
         style = ttk.Style()
-        style.configure("Treeview", rowheight=22)
+        default_font = tkfont.nametofont('TkDefaultFont')
+        row_height = default_font.metrics('linespace')
+        style.configure("Treeview", rowheight=row_height)
         style.configure("Treeview.Heading", font=('TkDefaultFont', 9, 'bold'))
         
         # Create treeview with scrollbars
