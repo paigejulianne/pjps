@@ -1,0 +1,672 @@
+# PJPS - Process Viewer on Steroids
+# Translation Template File
+# Copyright (c) 2026 Paige Julianne Sullivan
+# This file is distributed under the MIT License.
+#
+# To create a new translation:
+# 1. Copy this file to <lang>/LC_MESSAGES/pjps.po
+# 2. Fill in the msgstr values with translations
+# 3. Update the header fields below
+# 4. Compile with: msgfmt pjps.po -o pjps.mo
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PJPS 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/paigejulianne/pjps/issues\n"
+"POT-Creation-Date: 2026-01-20 10:11-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: YOUR NAME <your@email.com>\n"
+"Language-Team: LANGUAGE <team@example.com>\n"
+"X-Project-Contact: Paige Julianne Sullivan <paige@paigejulianne.com>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: pjps/core.py:82 pjps/core.py:430
+msgid "N/A"
+msgstr ""
+
+#: pjps/core.py:368
+#, python-brace-format
+msgid "Invalid signal number: {sig}"
+msgstr ""
+
+#: pjps/core.py:376
+#, python-brace-format
+msgid "Sent {sig_name} to PID {pid}"
+msgstr ""
+
+#: pjps/core.py:380
+msgid "Requires elevated privileges"
+msgstr ""
+
+#: pjps/core.py:387
+#, python-brace-format
+msgid "Sent {sig_name} to PID {pid} (via sudo)"
+msgstr ""
+
+#: pjps/core.py:389
+#, python-brace-format
+msgid "Failed: {error}"
+msgstr ""
+
+#: pjps/core.py:392
+#, python-brace-format
+msgid "Process {pid} no longer exists"
+msgstr ""
+
+#: pjps/core.py:394
+msgid "Permission denied"
+msgstr ""
+
+#: pjps/core.py:396
+#, python-brace-format
+msgid "Error: {error}"
+msgstr ""
+
+#: pjps/core.py:412 pjps/gui.py:195 pjps/gui.py:531 pjps/tui.py:277
+msgid "PID"
+msgstr ""
+
+#: pjps/core.py:413
+msgid "Parent PID"
+msgstr ""
+
+#: pjps/core.py:414 pjps/gui.py:532
+msgid "Name"
+msgstr ""
+
+#: pjps/core.py:415
+msgid "Command"
+msgstr ""
+
+#: pjps/core.py:416 pjps/gui.py:196 pjps/gui.py:533 pjps/tui.py:458
+msgid "User"
+msgstr ""
+
+#: pjps/core.py:417 pjps/gui.py:199
+msgid "Status"
+msgstr ""
+
+#: pjps/core.py:418 pjps/gui.py:197
+msgid "CPU %"
+msgstr ""
+
+#: pjps/core.py:419
+msgid "Memory %"
+msgstr ""
+
+#: pjps/core.py:420
+msgid "Memory RSS"
+msgstr ""
+
+#: pjps/core.py:421
+msgid "Memory VMS"
+msgstr ""
+
+#: pjps/core.py:422
+msgid "Threads"
+msgstr ""
+
+#: pjps/core.py:423
+msgid "Nice"
+msgstr ""
+
+#: pjps/core.py:424 pjps/gui.py:200
+msgid "Started"
+msgstr ""
+
+#: pjps/core.py:428 pjps/core.py:430
+msgid "Working Dir"
+msgstr ""
+
+#: pjps/core.py:436
+msgid "Read Bytes"
+msgstr ""
+
+#: pjps/core.py:437
+msgid "Write Bytes"
+msgstr ""
+
+#: pjps/core.py:443
+msgid "Open FDs"
+msgstr ""
+
+#: pjps/core.py:449
+msgid "Connections"
+msgstr ""
+
+#: pjps/core.py:456 pjps/core.py:458 pjps/gui.py:386
+msgid "Error"
+msgstr ""
+
+#: pjps/core.py:456
+msgid "Process no longer exists"
+msgstr ""
+
+#: pjps/gui.py:30
+msgid "Password:"
+msgstr ""
+
+#: pjps/gui.py:47
+#, python-brace-format
+msgid "Send Signal to {name} (PID {pid})"
+msgstr ""
+
+#: pjps/gui.py:50
+msgid "Select signal to send:"
+msgstr ""
+
+#: pjps/gui.py:93
+#, python-brace-format
+msgid "Details - {name} (PID {pid})"
+msgstr ""
+
+#: pjps/gui.py:120 pjps/tui.py:625 pjps/tui.py:684
+msgid "Close"
+msgstr ""
+
+#: pjps/gui.py:132
+msgid "Filter:"
+msgstr ""
+
+#: pjps/gui.py:140
+msgid "Regex"
+msgstr ""
+
+#: pjps/gui.py:144 pjps/tui.py:418
+msgid "Clear"
+msgstr ""
+
+#: pjps/gui.py:194 pjps/tui.py:457
+msgid "Process Name"
+msgstr ""
+
+#: pjps/gui.py:198
+msgid "Mem %"
+msgstr ""
+
+#: pjps/gui.py:218 pjps/gui.py:486 pjps/gui.py:539 pjps/tui.py:302
+msgid "Details"
+msgstr ""
+
+#: pjps/gui.py:220 pjps/gui.py:541
+msgid "Send Signal..."
+msgstr ""
+
+#: pjps/gui.py:221 pjps/gui.py:542
+msgid "Terminate (SIGTERM)"
+msgstr ""
+
+#: pjps/gui.py:222 pjps/gui.py:543
+msgid "Kill (SIGKILL)"
+msgstr ""
+
+#: pjps/gui.py:224 pjps/gui.py:481 pjps/gui.py:522
+msgid "Expand All"
+msgstr ""
+
+#: pjps/gui.py:225 pjps/gui.py:482 pjps/gui.py:523
+msgid "Collapse All"
+msgstr ""
+
+#: pjps/gui.py:371
+#, python-brace-format
+msgid ""
+"Sending {sig_name} to {name} (PID {pid})\n"
+"owned by {user} requires elevated privileges."
+msgstr ""
+
+#: pjps/gui.py:375 pjps/tui.py:580
+msgid "Authentication Required"
+msgstr ""
+
+#: pjps/gui.py:382
+msgid "Success"
+msgstr ""
+
+#: pjps/gui.py:429 pjps/tui.py:335
+#, python-brace-format
+msgid "Processes: {shown}/{total}"
+msgstr ""
+
+#: pjps/gui.py:431 pjps/tui.py:337
+msgid "regex"
+msgstr ""
+
+#: pjps/gui.py:431 pjps/tui.py:337
+msgid "simple"
+msgstr ""
+
+#: pjps/gui.py:432 pjps/tui.py:338
+#, python-brace-format
+msgid "Filter ({mode}): {pattern}"
+msgstr ""
+
+#: pjps/gui.py:448 pjps/tui.py:714 pjps/tui.py:723
+msgid "PJPS - Process Viewer"
+msgstr ""
+
+#: pjps/gui.py:480 pjps/gui.py:515 pjps/tui.py:305
+msgid "Refresh"
+msgstr ""
+
+#: pjps/gui.py:487 pjps/tui.py:308
+msgid "Signal"
+msgstr ""
+
+#: pjps/gui.py:488
+msgid "Terminate"
+msgstr ""
+
+#: pjps/gui.py:489 pjps/tui.py:307
+msgid "Kill"
+msgstr ""
+
+#: pjps/gui.py:514
+msgid "File"
+msgstr ""
+
+#: pjps/gui.py:517 pjps/platform.py:90 pjps/tui.py:310
+msgid "Quit"
+msgstr ""
+
+#: pjps/gui.py:521
+msgid "View"
+msgstr ""
+
+#: pjps/gui.py:528 pjps/tui.py:474
+msgid "Sort By"
+msgstr ""
+
+#: pjps/gui.py:529 pjps/tui.py:454
+msgid "CPU Usage"
+msgstr ""
+
+#: pjps/gui.py:530 pjps/tui.py:455
+msgid "Memory Usage"
+msgstr ""
+
+#: pjps/gui.py:534 pjps/tui.py:459
+msgid "Start Time"
+msgstr ""
+
+#: pjps/gui.py:538
+msgid "Process"
+msgstr ""
+
+#: pjps/gui.py:547 pjps/tui.py:301 pjps/tui.py:682
+msgid "Help"
+msgstr ""
+
+#: pjps/gui.py:548
+msgid "About"
+msgstr ""
+
+#: pjps/gui.py:589 pjps/tui.py:812
+msgid "Refreshed"
+msgstr ""
+
+#: pjps/gui.py:629
+msgid "About PJPS"
+msgstr ""
+
+#: pjps/gui.py:630
+msgid "PJPS - Process Viewer on Steroids"
+msgstr ""
+
+#: pjps/gui.py:631
+#, python-brace-format
+msgid "Version {version}"
+msgstr ""
+
+#: pjps/gui.py:632
+msgid ""
+"A powerful process management utility\n"
+"with TUI and GUI interfaces."
+msgstr ""
+
+#: pjps/gui.py:634
+msgid ""
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"Licensed under the MIT License"
+msgstr ""
+
+#: pjps/__main__.py:22
+msgid "PJPS - A powerful process viewer with TUI and GUI interfaces"
+msgstr ""
+
+#: pjps/__main__.py:23
+msgid "Copyright (c) 2026 Paige Julianne Sullivan - MIT License"
+msgstr ""
+
+#: pjps/__main__.py:36
+msgid "Launch terminal user interface (default)"
+msgstr ""
+
+#: pjps/__main__.py:41
+msgid "Launch graphical user interface"
+msgstr ""
+
+#: pjps/__main__.py:47
+msgid "Disable auto-refresh (useful for debugging)"
+msgstr ""
+
+#: pjps/__main__.py:64
+#, python-brace-format
+msgid "Error: Could not import TUI module: {error}"
+msgstr ""
+
+#: pjps/__main__.py:65
+msgid "Make sure urwid is installed: pip install urwid"
+msgstr ""
+
+#: pjps/__main__.py:68
+#, python-brace-format
+msgid "Error launching TUI: {error}"
+msgstr ""
+
+#: pjps/__main__.py:78
+#, python-brace-format
+msgid "Error: Could not import GUI module: {error}"
+msgstr ""
+
+#: pjps/__main__.py:79
+msgid "Make sure tkinter is available."
+msgstr ""
+
+#: pjps/__main__.py:82
+#, python-brace-format
+msgid "Error launching GUI: {error}"
+msgstr ""
+
+#: pjps/platform.py:88
+msgid "Hangup"
+msgstr ""
+
+#: pjps/platform.py:89
+msgid "Interrupt"
+msgstr ""
+
+#: pjps/platform.py:91
+msgid "Illegal instruction"
+msgstr ""
+
+#: pjps/platform.py:92
+msgid "Trace/breakpoint trap"
+msgstr ""
+
+#: pjps/platform.py:93
+msgid "Aborted"
+msgstr ""
+
+#: pjps/platform.py:94
+msgid "Floating point exception"
+msgstr ""
+
+#: pjps/platform.py:95
+msgid "Killed"
+msgstr ""
+
+#: pjps/platform.py:96 pjps/platform.py:107 pjps/platform.py:129
+msgid "Bus error"
+msgstr ""
+
+#: pjps/platform.py:96 pjps/platform.py:123 pjps/platform.py:130
+msgid "User defined signal 1"
+msgstr ""
+
+#: pjps/platform.py:97
+msgid "Segmentation fault"
+msgstr ""
+
+#: pjps/platform.py:98
+msgid "Broken pipe"
+msgstr ""
+
+#: pjps/platform.py:99
+msgid "Alarm clock"
+msgstr ""
+
+#: pjps/platform.py:100
+msgid "Terminated"
+msgstr ""
+
+#: pjps/platform.py:106
+msgid "EMT instruction"
+msgstr ""
+
+#: pjps/platform.py:108 pjps/platform.py:147
+msgid "Bad system call"
+msgstr ""
+
+#: pjps/platform.py:109 pjps/platform.py:139
+msgid "Urgent I/O condition"
+msgstr ""
+
+#: pjps/platform.py:110 pjps/platform.py:135
+msgid "Stopped (signal)"
+msgstr ""
+
+#: pjps/platform.py:111 pjps/platform.py:136
+msgid "Stopped"
+msgstr ""
+
+#: pjps/platform.py:112 pjps/platform.py:134
+msgid "Continued"
+msgstr ""
+
+#: pjps/platform.py:113 pjps/platform.py:133
+msgid "Child exited"
+msgstr ""
+
+#: pjps/platform.py:114 pjps/platform.py:137
+msgid "Stopped (tty input)"
+msgstr ""
+
+#: pjps/platform.py:115 pjps/platform.py:138
+msgid "Stopped (tty output)"
+msgstr ""
+
+#: pjps/platform.py:116 pjps/platform.py:145
+msgid "I/O possible"
+msgstr ""
+
+#: pjps/platform.py:117 pjps/platform.py:140
+msgid "CPU time limit exceeded"
+msgstr ""
+
+#: pjps/platform.py:118 pjps/platform.py:141
+msgid "File size limit exceeded"
+msgstr ""
+
+#: pjps/platform.py:119 pjps/platform.py:142
+msgid "Virtual timer expired"
+msgstr ""
+
+#: pjps/platform.py:120 pjps/platform.py:143
+msgid "Profiling timer expired"
+msgstr ""
+
+#: pjps/platform.py:121 pjps/platform.py:144
+msgid "Window changed"
+msgstr ""
+
+#: pjps/platform.py:122
+msgid "Information request"
+msgstr ""
+
+#: pjps/platform.py:124 pjps/platform.py:131
+msgid "User defined signal 2"
+msgstr ""
+
+#: pjps/platform.py:132
+msgid "Stack fault"
+msgstr ""
+
+#: pjps/platform.py:146
+msgid "Power failure"
+msgstr ""
+
+#: pjps/platform.py:245
+msgid "Incorrect password"
+msgstr ""
+
+#: pjps/platform.py:247
+msgid "User not in sudoers file"
+msgstr ""
+
+#: pjps/platform.py:252
+msgid "Command timed out"
+msgstr ""
+
+#: pjps/platform.py:254
+msgid "sudo command not found"
+msgstr ""
+
+#: pjps/tui.py:276
+msgid "NAME"
+msgstr ""
+
+#: pjps/tui.py:278
+msgid "USER"
+msgstr ""
+
+#: pjps/tui.py:279
+msgid "CPU%"
+msgstr ""
+
+#: pjps/tui.py:280
+msgid "MEM%"
+msgstr ""
+
+#: pjps/tui.py:281
+msgid "STATUS"
+msgstr ""
+
+#: pjps/tui.py:282
+msgid "STARTED"
+msgstr ""
+
+#: pjps/tui.py:303
+msgid "Search"
+msgstr ""
+
+#: pjps/tui.py:304
+msgid "Filter"
+msgstr ""
+
+#: pjps/tui.py:306
+msgid "Sort"
+msgstr ""
+
+#: pjps/tui.py:309
+msgid "Tree+-"
+msgstr ""
+
+#: pjps/tui.py:406
+msgid "Pattern: "
+msgstr ""
+
+#: pjps/tui.py:407
+msgid "Use Regex"
+msgstr ""
+
+#: pjps/tui.py:416
+msgid "Search / Filter"
+msgstr ""
+
+#: pjps/tui.py:418 pjps/tui.py:476 pjps/tui.py:582
+msgid "OK"
+msgstr ""
+
+#: pjps/tui.py:418 pjps/tui.py:476 pjps/tui.py:531 pjps/tui.py:582
+msgid "Cancel"
+msgstr ""
+
+#: pjps/tui.py:456
+msgid "Process ID"
+msgstr ""
+
+#: pjps/tui.py:469
+msgid "Descending order"
+msgstr ""
+
+#: pjps/tui.py:519
+#, python-brace-format
+msgid "Send signal to: {name} (PID {pid})"
+msgstr ""
+
+#: pjps/tui.py:529
+msgid "Send Signal"
+msgstr ""
+
+#: pjps/tui.py:531
+msgid "Send"
+msgstr ""
+
+#: pjps/tui.py:564
+#, python-brace-format
+msgid "Sending {sig_name} to "
+msgstr ""
+
+#: pjps/tui.py:566
+msgid "owned by "
+msgstr ""
+
+#: pjps/tui.py:568
+msgid "requires elevated privileges."
+msgstr ""
+
+#: pjps/tui.py:571
+msgid "Password: "
+msgstr ""
+
+#: pjps/tui.py:623
+#, python-brace-format
+msgid "Process Details - {name} (PID {pid})"
+msgstr ""
+
+#: pjps/tui.py:644
+msgid ""
+"\n"
+"PJPS - Process Viewer on Steroids\n"
+"\n"
+"KEYBOARD SHORTCUTS:\n"
+"  F1, h, ?     Show this help\n"
+"  F2, d        Show process details\n"
+"  F3, /        Search/filter processes\n"
+"  F4           Toggle regex filter\n"
+"  F5, r        Refresh process list\n"
+"  F6, s        Sort by column\n"
+"  F7, k        Kill process (SIGKILL)\n"
+"  F8, K        Send signal to process\n"
+"  F9, +/-      Expand/collapse all\n"
+"  F10, q       Quit\n"
+"  \n"
+"  Enter/Space  Toggle tree expand/collapse\n"
+"  Arrow keys   Navigate\n"
+"  Page Up/Down Scroll page\n"
+"  Home/End     Go to first/last\n"
+"\n"
+"MOUSE:\n"
+"  Click [+]/[-] to expand/collapse\n"
+"  Click process to select\n"
+"\n"
+"SORTING:\n"
+"  1  Sort by CPU\n"
+"  2  Sort by Memory\n"
+"  3  Sort by PID\n"
+"  4  Sort by Name\n"
+"  5  Sort by User\n"
+"  6  Sort by Start Time\n"
+"\n"
+"Copyright (c) 2026 Paige Julianne Sullivan\n"
+"Licensed under the MIT License\n"
+msgstr ""
+
+#: pjps/tui.py:764
+#, python-brace-format
+msgid "Selected: {name} (PID {pid})"
+msgstr ""

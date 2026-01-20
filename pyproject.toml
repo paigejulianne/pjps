@@ -34,6 +34,16 @@ dependencies = [
     "urwid>=2.1.0",
 ]
 
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+
 [project.scripts]
 pjps = "pjps.__main__:main"
 pjps-tui = "pjps.__main__:main_tui"
@@ -46,3 +56,13 @@ Repository = "https://github.com/paigejulianne/pjps"
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["pjps*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v"
+
+[tool.coverage.run]
+source = ["pjps"]
+omit = ["pjps/gui.py", "pjps/tui.py"]
