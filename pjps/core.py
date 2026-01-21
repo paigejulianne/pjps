@@ -46,7 +46,7 @@ def get_signal_descriptions() -> Dict[int, tuple]:
 SIGNALS = get_signal_descriptions()
 
 
-@dataclass
+@dataclass(eq=True, frozen=True)
 class ListeningPort:
     """Information about a listening port."""
     port: int  # Port number (0 for Unix sockets)
@@ -193,10 +193,14 @@ class ProcessManager:
         self.processes.clear()
         self.tree_roots.clear()
         
+        # Collect system-wide listening ports first (more reliable than per-process)
+        # This helps detect ports for processes we don't have permission to query directly
+        pid_to_ports = self._collect_system_listening_ports()
+        
         # Collect all process info
         for proc in psutil.process_iter():
             try:
-                pinfo = self._get_process_info(proc)
+                pinfo = self._get_process_info(proc, pid_to_ports)
                 if pinfo:
                     self.processes[pinfo.pid] = pinfo
             except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
@@ -211,7 +215,162 @@ class ProcessManager:
         # Flatten for display
         self._flatten_tree()
     
-    def _get_process_info(self, proc: psutil.Process) -> Optional[ProcessInfo]:
+    def _collect_system_listening_ports(self) -> Dict[int, List[ListeningPort]]:
+        """
+        Collect listening ports system-wide.
+        
+        Uses psutil.net_connections() first, then falls back to parsing `ss` output
+        for better visibility into ports owned by other users (like Apache on port 80).
+        """
+        pid_to_ports: Dict[int, List[ListeningPort]] = {}
+        
+        # First, try psutil.net_connections()
+        try:
+            for conn in psutil.net_connections(kind='all'):
+                if conn.pid is None:
+                    continue
+                
+                is_listening = False
+                if hasattr(conn, 'status'):
+                    is_listening = conn.status == 'LISTEN'
+                
+                if conn.type == 2:  # SOCK_DGRAM (UDP)
+                    if conn.laddr:
+                        if hasattr(conn.laddr, 'port') and conn.laddr.port:
+                            is_listening = True
+                        elif isinstance(conn.laddr, str):
+                            is_listening = True
+                
+                if not is_listening or not conn.laddr:
+                    continue
+                
+                try:
+                    if conn.family == 1:  # AF_UNIX
+                        proto = 'unix'
+                        addr = conn.laddr if isinstance(conn.laddr, str) else str(conn.laddr)
+                        port = 0
+                    elif conn.family == 2:  # AF_INET
+                        proto = 'udp' if conn.type == 2 else 'tcp'
+                        addr = conn.laddr.ip
+                        port = conn.laddr.port
+                    elif conn.family == 10:  # AF_INET6
+                        proto = 'udp6' if conn.type == 2 else 'tcp6'
+                        addr = conn.laddr.ip
+                        port = conn.laddr.port
+                    else:
+                        continue
+                    
+                    lp = ListeningPort(port=port, protocol=proto, address=addr)
+                    
+                    if conn.pid not in pid_to_ports:
+                        pid_to_ports[conn.pid] = []
+                    if lp not in pid_to_ports[conn.pid]:
+                        pid_to_ports[conn.pid].append(lp)
+                        
+                except (AttributeError, TypeError):
+                    continue
+                    
+        except (psutil.AccessDenied, psutil.NoSuchProcess, OSError):
+            pass
+        
+        # Fallback: use `ss` command to get additional port mappings
+        # This can discover ports for processes owned by other users
+        self._collect_ports_from_ss(pid_to_ports)
+        
+        return pid_to_ports
+    
+    def _collect_ports_from_ss(self, pid_to_ports: Dict[int, List[ListeningPort]]) -> None:
+        """
+        Collect listening ports using the `ss` command.
+        
+        This provides better visibility into ports for processes owned by other users.
+        On Linux, `ss -tlnp` and `ss -ulnp` can show PIDs with proper permissions.
+        """
+        import shutil
+        
+        # Check if ss is available
+        if not shutil.which('ss'):
+            return
+        
+        try:
+            # Get TCP listening ports
+            result = subprocess.run(
+                ['ss', '-tlnpH'],  # -H for no header
+                capture_output=True,
+                text=True,
+                timeout=5
+            )
+            if result.returncode == 0:
+                self._parse_ss_output(result.stdout, 'tcp', pid_to_ports)
+            
+            # Get UDP listening ports
+            result = subprocess.run(
+                ['ss', '-ulnpH'],
+                capture_output=True,
+                text=True,
+                timeout=5
+            )
+            if result.returncode == 0:
+                self._parse_ss_output(result.stdout, 'udp', pid_to_ports)
+                
+        except (subprocess.TimeoutExpired, FileNotFoundError, OSError):
+            pass
+    
+    def _parse_ss_output(self, output: str, proto_base: str, 
+                         pid_to_ports: Dict[int, List[ListeningPort]]) -> None:
+        """Parse `ss` command output to extract port-to-pid mappings."""
+        # ss output format: State Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+        # Example: LISTEN 0 511 *:80 *:* users:(("apache2",pid=3215,fd=4))
+        
+        pid_pattern = re.compile(r'pid=(\d+)')
+        
+        for line in output.strip().split('\n'):
+            if not line:
+                continue
+            
+            parts = line.split()
+            if len(parts) < 5:
+                continue
+            
+            # Find local address:port (typically 4th column)
+            local_addr = parts[3] if len(parts) > 3 else ''
+            
+            # Extract port from address
+            if ':' in local_addr:
+                addr_part, port_str = local_addr.rsplit(':', 1)
+                try:
+                    port = int(port_str)
+                except ValueError:
+                    continue
+                
+                # Determine if IPv6
+                is_v6 = addr_part.startswith('[') or addr_part == '*' and '::' in local_addr
+                # Check if the address itself suggests v6
+                if addr_part in ('::', '[::]', '*'):
+                    # Could be v4 or v6 wildcard, check full line for hints
+                    is_v6 = '::' in local_addr or '[::' in local_addr
+                
+                proto = f'{proto_base}6' if is_v6 else proto_base
+                addr = addr_part.strip('[]') if addr_part not in ('*', '') else ('::' if is_v6 else '0.0.0.0')
+                
+                # Find PIDs in the process info (last part)
+                process_info = parts[-1] if len(parts) > 5 else ''
+                pids = pid_pattern.findall(line)
+                
+                for pid_str in pids:
+                    try:
+                        pid = int(pid_str)
+                        lp = ListeningPort(port=port, protocol=proto, address=addr)
+                        
+                        if pid not in pid_to_ports:
+                            pid_to_ports[pid] = []
+                        if lp not in pid_to_ports[pid]:
+                            pid_to_ports[pid].append(lp)
+                    except ValueError:
+                        continue
+    
+    def _get_process_info(self, proc: psutil.Process, 
+                          pid_to_ports: Optional[Dict[int, List[ListeningPort]]] = None) -> Optional[ProcessInfo]:
         """Extract process information safely."""
         try:
             with proc.oneshot():
@@ -267,44 +426,10 @@ class ProcessManager:
                 except psutil.AccessDenied:
                     nice = 0
                 
-                # Collect listening ports
+                # Get listening ports from pre-collected system-wide data
                 listening_ports: List[ListeningPort] = []
-                try:
-                    for conn in proc.net_connections():
-                        # Check for LISTEN state or UDP (which doesn't have LISTEN state)
-                        is_listening = False
-                        if hasattr(conn, 'status'):
-                            is_listening = conn.status == 'LISTEN'
-                        
-                        # For UDP, consider bound sockets as "listening"
-                        if conn.type == 2:  # SOCK_DGRAM (UDP)
-                            if conn.laddr and conn.laddr.port:
-                                is_listening = True
-                        
-                        if is_listening and conn.laddr:
-                            # Determine protocol
-                            if conn.family == 1:  # AF_UNIX
-                                proto = 'unix'
-                                addr = conn.laddr if isinstance(conn.laddr, str) else str(conn.laddr)
-                                port = 0
-                            elif conn.family == 2:  # AF_INET
-                                proto = 'udp' if conn.type == 2 else 'tcp'
-                                addr = conn.laddr.ip
-                                port = conn.laddr.port
-                            elif conn.family == 10:  # AF_INET6
-                                proto = 'udp6' if conn.type == 2 else 'tcp6'
-                                addr = conn.laddr.ip
-                                port = conn.laddr.port
-                            else:
-                                continue
-                            
-                            listening_ports.append(ListeningPort(
-                                port=port,
-                                protocol=proto,
-                                address=addr,
-                            ))
-                except (psutil.AccessDenied, psutil.NoSuchProcess, AttributeError):
-                    pass
+                if pid_to_ports and pid in pid_to_ports:
+                    listening_ports = pid_to_ports[pid]
                 
                 return ProcessInfo(
                     pid=pid,

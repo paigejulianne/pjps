@@ -176,7 +176,7 @@ class ProcessTreeView(ttk.Frame):
         style.configure("Treeview.Heading", font=('TkDefaultFont', 9, 'bold'))
         
         # Create treeview with scrollbars
-        self.tree = ttk.Treeview(self, columns=('pid', 'user', 'cpu', 'mem', 'status', 'started'),
+        self.tree = ttk.Treeview(self, columns=('pid', 'user', 'cpu', 'mem', 'status', 'ports', 'started'),
                                   show='tree headings', selectmode='browse')
         
         # Scrollbars
@@ -199,15 +199,17 @@ class ProcessTreeView(ttk.Frame):
         self.tree.heading('cpu', text=_('CPU %'), command=lambda: self._sort_by(SortColumn.CPU))
         self.tree.heading('mem', text=_('Mem %'), command=lambda: self._sort_by(SortColumn.MEMORY))
         self.tree.heading('status', text=_('Status'))
+        self.tree.heading('ports', text=_('Ports'))
         self.tree.heading('started', text=_('Started'), command=lambda: self._sort_by(SortColumn.START_TIME))
         
         # Column widths
-        self.tree.column('#0', width=300, minwidth=150)
+        self.tree.column('#0', width=250, minwidth=150)
         self.tree.column('pid', width=70, minwidth=50, anchor='e')
-        self.tree.column('user', width=100, minwidth=60)
-        self.tree.column('cpu', width=70, minwidth=50, anchor='e')
-        self.tree.column('mem', width=70, minwidth=50, anchor='e')
-        self.tree.column('status', width=80, minwidth=60)
+        self.tree.column('user', width=90, minwidth=60)
+        self.tree.column('cpu', width=60, minwidth=50, anchor='e')
+        self.tree.column('mem', width=60, minwidth=50, anchor='e')
+        self.tree.column('status', width=70, minwidth=60)
+        self.tree.column('ports', width=140, minwidth=80)
         self.tree.column('started', width=100, minwidth=80)
         
         # Tags for coloring
@@ -292,6 +294,7 @@ class ProcessTreeView(ttk.Frame):
                 f"{pinfo.cpu_percent:.1f}",
                 f"{pinfo.memory_percent:.1f}",
                 pinfo.status,
+                pinfo.listening_ports_str,
                 pinfo.start_time_str,
             )
             

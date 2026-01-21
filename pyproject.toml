@@ -4,13 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pjps"
-version = "1.0.0"
+version = "1.0.1"
 description = "A powerful process viewer with TUI and GUI - ps on steroids"
 readme = "README.md"
 requires-python = ">=3.8"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE.md"]
 authors = [
-    {name = "Paige Julianne Sullivan"}
+    {name = "Paige Julianne Sullivan", email = "paige@paigejulianne.com"}
 ]
 keywords = ["process", "ps", "htop", "tui", "gui", "system", "monitor"]
 classifiers = [
@@ -18,7 +19,6 @@ classifiers = [
     "Environment :: Console :: Curses",
     "Environment :: X11 Applications :: GTK",
     "Intended Audience :: System Administrators",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.8",
